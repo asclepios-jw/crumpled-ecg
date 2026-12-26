@@ -8,6 +8,8 @@ import cv2, numpy as np
 R = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(R))
 from ecgpaper import data; from ecgpaper import measure as M, paper as P, photo
 CONDS = [('base', 0, {})] + [(k, l, {k: l}) for k in photo.KINDS for l in (1, 2, 3)] + [('all', l, dict.fromkeys(photo.KINDS, l)) for l in (1, 2, 3)]
+# 종이와 찍는 방향을 바꾼 것(v7). (종류, 단계, 효과, 복사 진하기, 90도 돌린 횟수)
+MORE = [('copy', 1, {}, 1, 0), ('copy', 2, {}, 2, 0), ('copydark', 1, dict.fromkeys(photo.KINDS, 1), 2, 0), ('copydark', 2, dict.fromkeys(photo.KINDS, 2), 2, 0), ('turn', 1, dict.fromkeys(photo.KINDS, 1), 0, 1), ('turn', 2, dict.fromkeys(photo.KINDS, 1), 0, 2)]
 
 
 def compare(out, o):
@@ -24,12 +26,12 @@ def compare(out, o):
 def one(a):
     r, save, conds, mod = a; D = importlib.import_module('ecgpaper.' + mod); cv2.setNumThreads(1)
     sig = data.load(r['id']); o = M.cut(sig); img = P.render(sig, f"PTB-XL {r['id']:05d}"); rows = [dict(id=r['id'], kind='original', level=0, **M.measure(o))]
-    for kind, lv, c in CONDS:
+    for kind, lv, c, cp, rot in [(*c, 0, 0) for c in CONDS] + (MORE if conds else []):
         if conds and f'{kind}{lv}' not in conds: continue
-        ph = photo.make(img, c, r['id']); row = dict(id=r['id'], kind=kind, level=lv)
+        ph = photo.make(P.render(sig, f"PTB-XL {r['id']:05d}", copy=cp) if cp else img, c, r['id']); row = dict(id=r['id'], kind=kind, level=lv)
         try:
-            out = D.digitize(ph.img); np.savez_compressed(save / f"{r['id']}_{kind}{lv}.npz", **{k: v.astype('f4') for k, v in out.items()})
-            row |= M.measure(out) | compare(out, o)
+            out = D.digitize(np.rot90(ph.img, rot).copy()); np.savez_compressed(save / f"{r['id']}_{kind}{lv}.npz", **{k: v.astype('f4') for k, v in out.items()})
+            row |= M.measure(out) | dict(mismatch=M.mismatch(out)) | compare(out, o)
         except D.Fail as e: row |= dict(hr=None, qrs=None, why=str(e))
         rows.append(row)
     return rows

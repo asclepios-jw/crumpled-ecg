@@ -11,7 +11,6 @@ from run_eval import compare
 def main(path, rec=None):
     path = Path(path); img = cv2.imdecode(np.fromfile(path, np.uint8), cv2.IMREAD_COLOR) if path.exists() else None
     if img is None: raise SystemExit(f'{path}: 열지 못했습니다. HEIC이면 JPG로 바꿔 주세요.')
-    if img.shape[1] < img.shape[0]: print('사진이 세로로 깁니다. 종이의 위쪽이 사진 위로 오게 돌려 주세요.')
     if img.shape[1] > 3000: img = cv2.resize(img, None, fx=3000 / img.shape[1], fy=3000 / img.shape[1], interpolation=cv2.INTER_AREA)
     try: out, d = D.digitize(img, True)
     except D.Fail as e: raise SystemExit(f'되살리지 못했습니다: {e}. 격자 전체가 나오게, 바로 위에서 다시 찍어 보세요.')

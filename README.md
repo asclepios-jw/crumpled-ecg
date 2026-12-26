@@ -6,6 +6,8 @@
 
 ## 직접 찍은 사진으로 해 보기
 
+페이지의 "내 사진으로 해 보기"에 넣으면 브라우저 안에서 바로 되살립니다. 파이썬으로 하려면:
+
 ```
 uv sync
 sh tools/fetch_tables.sh          # PTB-XL의 표 (data/raw/)
@@ -13,16 +15,16 @@ uv run python tools/fetch.py dev  # 용지 세 장의 원래 신호가 든 묶�
 uv run python tools/my_photo.py 사진.jpg 7357
 ```
 
-`print/ecg_print.pdf`를 A4 가로, 실제 크기(100%)로 인쇄합니다. 격자 전체가 나오게, 종이의 위쪽이 사진 위로 오게 찍습니다. 7357은 용지에 적힌 기록 번호입니다.
+`print/ecg_print.pdf`를 A4 가로, 실제 크기(100%)로 인쇄합니다. 격자 전체가 나오게 찍습니다. 옆이나 거꾸로 찍어도 됩니다. 7357은 용지에 적힌 기록 번호입니다.
 
 ## 다시 계산하기
 
-방법과 지표는 결과를 보기 전에 [실험계획.md](실험계획.md)와 [실험계획_v5.md](실험계획_v5.md)에 적었습니다.
+방법과 지표는 결과를 보기 전에 `실험계획*.md`에 적었습니다. 마지막 평가는 [실험계획_v10.md](실험계획_v10.md)입니다.
 
 ```
-uv run python tools/fetch.py hold2
-uv run python tools/run_eval.py hold2 results/again.jsonl
-uv run python tools/summarize.py hold2 results/again.jsonl results/again_summary.json
+uv run python tools/fetch.py hold3
+uv run python tools/run_eval.py hold3 results/again.jsonl
+uv run python tools/summarize.py hold3 results/again.jsonl results/again_summary.json
 ```
 
 ## 이용 조건

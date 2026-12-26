@@ -16,7 +16,7 @@ def main(name, src, dst):
             if r['kind'] == 'original': row |= M.measure(O[i])
             else:
                 p = S / f"{i}_{r['kind']}{r['level']}.npz"
-                row |= (lambda L: M.measure(L) | compare(L, O[i]))({k: v.astype(float) for k, v in np.load(p).items()}) if p.exists() else dict(hr=None, qrs=None, why=r['why'])
+                row |= (lambda L: M.measure(L) | dict(mismatch=M.mismatch(L)) | compare(L, O[i]))({k: v.astype(float) for k, v in np.load(p).items()}) if p.exists() else dict(hr=None, qrs=None, why=r['why'])
             f.write(json.dumps(row, ensure_ascii=False) + '\n')
 
 

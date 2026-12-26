@@ -39,17 +39,18 @@ legend{padding:0;font-weight:500;margin-bottom:6px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:500}
 :focus-visible{outline:3px solid var(--got);outline-offset:2px}
 .seg button:focus-visible{outline-offset:-4px;outline-color:#fff;box-shadow:inset 0 0 0 7px var(--got)}
-#read{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-#read th,#read td{text-align:right;padding:7px 0;border-top:1px solid var(--line);font-weight:400}
-#read th:first-child{text-align:left}
-#read thead th{border:0;color:var(--soft);font-size:15px;padding-top:0}
-#read tbody td{font-size:18px}
-#read .e{font-weight:500}
+#read,.read{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#read th,#read td,.read th,.read td{text-align:right;padding:7px 0;border-top:1px solid var(--line);font-weight:400}
+#read th:first-child,.read th:first-child{text-align:left}
+#read thead th,.read thead th{border:0;color:var(--soft);font-size:15px;padding-top:0}
+#read tbody td,.read tbody td{font-size:18px}
+#read .e,.read .e{font-weight:500}
 #say{min-height:3.2em;margin:10px 0 0;color:var(--soft)}
 #beat{margin-top:14px}
 #beat svg{display:block;width:100%;height:auto;max-height:320px;background:var(--paper)}
 #beat path{fill:none;stroke-linejoin:round}
-#beat p{display:flex;flex-wrap:wrap;gap:2px 20px;margin:6px 0 0}#beat i{display:inline-block;width:18px;height:10px;margin-right:8px;background:var(--got)}#beat .t i{background:var(--true)}
+.cap{font-weight:500;margin:0 0 4px}
+#bsvg p{display:flex;flex-wrap:wrap;gap:2px 20px;margin:6px 0 0}#beat i{display:inline-block;width:18px;height:10px;margin-right:8px;background:var(--got)}#beat .t i{background:var(--true)}
 #charts text{font:400 13px Body,'Noto Sans KR',sans-serif;fill:var(--ink)}
 section{margin-top:clamp(40px,5vw,64px)}
 #charts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 18px;margin:18px 0 8px}
@@ -60,26 +61,33 @@ section{margin-top:clamp(40px,5vw,64px)}
 .key .h{border-color:var(--ink);border-top-style:dashed}
 .key .f{height:10px;border:0;background:#8d9c95;width:12px}
 .wide{overflow-x:auto;margin:14px 0}
-.wide table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}#table{min-width:760px}#cmp{max-width:760px}#cmp th:first-child{white-space:nowrap}#ch{margin-top:28px}
+.wide table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}#table{min-width:760px}#cmp{max-width:760px}#cmp th:first-child{white-space:nowrap}#ch{margin:32px 0 8px}#cmp td span{white-space:nowrap}
 .wide th,.wide td{padding:7px 10px 7px 0;text-align:right;border-top:1px solid var(--line);font-weight:400;white-space:nowrap}
 .wide th:first-child{text-align:left}
 .wide thead th{border:0;color:var(--soft);vertical-align:bottom;white-space:normal}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
 .btn{font:500 16px/1.2 Body,sans-serif;color:var(--bg);background:var(--ink);border:0;border-radius:3px;min-height:48px;padding:0 20px;cursor:pointer}
 .btn:hover{background:#2b3f36}
+.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn.line:hover{background:#c8d8d0}
+.btn:disabled{opacity:.5;cursor:default}label.btn{display:inline-flex;align-items:center}.busy label.btn{opacity:.5;cursor:default}#file{position:absolute;opacity:0;width:1px;height:1px}#file:focus-visible+*,label.btn:has(+#file:focus-visible){outline:3px solid var(--got);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px}.soft{color:var(--soft)}
+select{font:400 16px/1.2 Body,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--ink);border-radius:3px;min-height:46px;padding:0 10px;margin:0 6px}
+#mres{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px 32px;align-items:start;margin-top:14px}#mres[hidden]{display:none}
+#mview{position:relative;line-height:0}#mview canvas{display:block;width:100%;height:auto}#mview svg{position:absolute;inset:0;width:100%;height:100%}#mview path{fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 ol,ul{padding-left:1.3em;margin:0 0 14px;max-width:68ch}li{margin-bottom:6px}
 code{font:15px/1.5 ui-monospace,monospace;background:#c8d8d0;padding:2px 5px;border-radius:2px;overflow-wrap:anywhere}
 a{color:var(--got)}
 summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:4px;width:fit-content}
 @media(max-width:1040px){#top{grid-template-columns:1fr;gap:18px}#side{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}#beat{margin-top:0}#charts{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){#side,.two{grid-template-columns:1fr}#beat{margin-top:18px}#charts{grid-template-columns:repeat(2,minmax(0,1fr))}#view{margin:0 -16px}#top{gap:10px}.lead{margin-bottom:12px}}
+@media(max-width:1040px){#mres{grid-template-columns:1fr}}
+@media(max-width:700px){.two>div+div{margin-top:34px}.got,.true{stroke-width:1.3}#cmp td:last-child{white-space:normal}#cmp td span{display:block}#charts text{font-size:19px}.lead{line-height:1.5}#side,.two{grid-template-columns:1fr}#beat{margin-top:18px}#charts{grid-template-columns:repeat(2,minmax(0,1fr))}#view{margin:0 -16px}#top{gap:10px}.lead{margin-bottom:12px}}
 </style>
 </head>
 <body>
 <main>
 <header>
 <h1>구겨진 심전도 되살리기</h1>
-<p class="lead">종이 심전도 사진에서 파형을 되살린 뒤, 심박수와 QRS 폭이 원래 신호와 얼마나 달라지는지 쟀습니다. 진단 도구가 아닙니다.</p>
+<p class="lead">종이 심전도 사진에서 파형을 되살린 뒤, 심박수와 QRS 폭이 원래 신호와 얼마나 달라지는지 쟀습니다. QRS 폭은 심장이 뛸 때마다 나오는 뾰족한 파형 하나가 이어지는 시간입니다. 진단 도구가 아닙니다.</p>
 </header>
 <div id="top">
 <figure>
@@ -94,29 +102,36 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-deco
 <table id="read" aria-live="polite"><thead><tr><th></th><th scope="col">원래</th><th scope="col">되살림</th><th scope="col">오차</th></tr></thead><tbody></tbody></table>
 <p id="say"></p>
 </div>
-<div id="beat"><h3>리듬 유도 II의 한 박동</h3><div id="bsvg"></div></div>
+<div id="beat"><p class="cap">리듬 유도 II의 한 박동</p><div id="bsvg"></div></div>
 </div>
 </div>
 
 <section id="all"><h2 id="ah"></h2><div id="atext"></div>
 <div class="key"><span><i></i>QRS 폭 오차 10 ms 이내</span><span><i class="h"></i>심박수 오차 5회/분 이내</span><span><i class="f"></i>QRS 폭을 재지 못함</span></div>
 <div id="charts"></div>
-<h3 id="ch">되살리는 방법을 고치기 전과 뒤</h3><p id="ctext"></p><div class="wide"><table id="cmp"></table></div>
-<details><summary>모든 사진의 숫자</summary><div class="wide"><table id="table"></table></div><p id="tnote"></p></details>
+<h3 id="ch">되살리는 방법을 고치기 전과 뒤</h3><p id="ctext"></p><div class="wide" tabindex="0" role="region" aria-label="표"><table id="cmp"></table></div>
+<details><summary>모든 사진의 숫자</summary><div class="wide" tabindex="0" role="region" aria-label="표"><table id="table"></table></div><p id="tnote"></p></details>
 </section>
 
-<section class="two"><div><h2>재는 방법 자체도 틀립니다</h2><div id="mtext"></div></div>
-<div><h2>어떻게 되살렸나</h2><p>사진에서 붉은 격자를 찾아 5 mm와 1 mm 선에 맞춰 종이를 펴고, 붉은 채널에서 검은 선만 남긴 다음 유도마다 선을 따라갔습니다. 25 mm는 1초, 10 mm는 1 mV입니다.</p><p>양식의 치수와 유도의 차례는 미리 아는 것으로 두었습니다. 사진을 만들 때 쓴 변환이나 모서리 좌표, 원래 신호는 쓰지 않았습니다.</p></div></section>
+<section id="mine"><h2>내 사진으로 해 보기</h2>
+<div class="two"><div><p>이 양식으로 인쇄한 종이를 찍어 올리면 이 화면에서 바로 되살립니다. 사진은 이 기기 밖으로 나가지 않습니다. <strong>실제로 인쇄해 찍은 사진으로는 아직 확인하지 않았습니다.</strong> 흑백으로 복사한 종이도 되지만 다른 양식은 읽지 못합니다.</p>
+<p class="row"><label class="btn" for="file">사진 고르기</label><input type="file" id="file" accept="image/*"><button class="btn line" id="demo" type="button">예시 사진으로 해 보기</button></p>
+<p><label for="sheet">용지 번호</label> <select id="sheet"><option value="">모름</option></select> <span class="soft">고르면 원래 신호와 견줍니다.</span></p><p id="mmsg" role="status"></p></div>
+<div><ol><li>용지를 A4 가로, 실제 크기(100%)로 인쇄합니다. 아래쪽 줄이 100 mm인지 자로 확인합니다.</li><li>구기거나 접은 뒤, 격자 전체가 나오게 위에서 찍습니다. 옆으로 찍거나 거꾸로 찍어도 됩니다.</li></ol>
+<p><button class="btn line" id="pdf" type="button">인쇄용 용지 받기 (PDF, 3장)</button></p><p id="pmsg" role="status"></p></div></div>
+<div id="mres" hidden><div id="mview"><canvas id="mpic"></canvas><svg id="mover" aria-hidden="true" preserveAspectRatio="none"><path class="got"></path></svg></div><div><table class="read" id="mread"></table><p id="msay"></p><p><button class="btn line" id="csv" type="button">되살린 신호 받기 (CSV)</button></p></div></div></section>
 
-<section class="two"><div><h2>진짜 종이로 해 보기</h2><p>실제로 인쇄해 찍은 사진으로는 아직 확인하지 않았습니다. 위의 사진은 모두 컴퓨터로 만든 것입니다.</p>
-<ol><li>용지를 A4 가로, 실제 크기(100%)로 컬러 인쇄합니다. 아래쪽 줄이 100 mm인지 자로 확인합니다.</li><li>구기거나 접은 뒤 책상에 놓고, 격자 전체가 나오게 위에서 찍습니다. 종이의 위쪽이 사진에서도 위로 오게 합니다.</li><li>사진을 JPG로 옮겨 아래 명령을 돌립니다. 숫자는 용지 왼쪽 위의 기록 번호입니다.</li></ol>
-<p><code>python tools/my_photo.py 내사진/사진.jpg 7357</code></p>
-<p><button class="btn" id="pdf">인쇄용 용지 받기 (PDF, 3장)</button></p><p id="pmsg" role="status"></p></div>
-<div><h2>이 결과로 말할 수 없는 것</h2><ul><li>합성한 구김과 그림자는 실제보다 단순합니다. 접힌 자국의 번짐, 번들거림, 뒷면 비침은 넣지 않았습니다.</li><li>흑백으로 복사한 종이, 다른 양식, 손으로 쓴 글씨가 있는 종이는 다루지 않았습니다.</li><li>느리거나 빠르거나 QRS가 넓은 기록을 일부러 많이 골랐습니다. 병원에서 만날 비율이 아닙니다.</li><li>잰 것은 심박수와 QRS 폭뿐입니다. ST 높이나 QT 간격은 재지 않았습니다.</li></ul></div></section>
+<section class="two"><div><h2>재는 방법 자체도 틀립니다</h2><div id="mtext"></div></div>
+<div><h2>틀린 값을 알아챌 수 있나</h2><div id="trust"></div></div></section>
+
+<section class="two"><div><h2>어떻게 되살렸나</h2><p>사진에서 붉은 격자를 찾아 5 mm와 1 mm 선에 맞춰 종이를 펴고, 붉은 채널에서 검은 선만 남긴 다음 유도마다 선을 따라갔습니다. 25 mm는 1초, 10 mm는 1 mV입니다.</p><p>양식의 치수와 유도의 차례는 미리 아는 것으로 두었습니다. 사진을 만들 때 쓴 변환이나 모서리 좌표, 원래 신호는 쓰지 않았습니다.</p></div>
+<div><h2>이 결과로 말할 수 없는 것</h2><ul><li>합성한 구김과 그림자는 실제보다 단순합니다. 접힌 자국의 번짐, 번들거림, 뒷면 비침은 넣지 않았습니다.</li><li>흑백 복사본도 컴퓨터로 흉내 낸 것입니다. 다른 양식이나 손으로 쓴 글씨가 있는 종이는 다루지 않았습니다.</li><li>느리거나 빠르거나 QRS가 넓은 기록을 일부러 많이 골랐습니다. 병원에서 만날 비율이 아닙니다.</li><li>잰 것은 심박수와 QRS 폭뿐입니다. ST 높이나 QT 간격은 재지 않았습니다.</li></ul></div></section>
 
 <section><h2>자료</h2><p>심전도는 <a href="https://physionet.org/content/ptb-xl/1.0.3/">PTB-XL 1.0.3</a>(Wagner 외, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)에서 골랐고, 견줄 측정값은 <a href="https://physionet.org/content/ptb-xl-plus/1.0.1/">PTB-XL+ 1.0.1</a>(Strodthoff 외, CC BY 4.0)에서 가져왔습니다. 신호를 종이 그림으로 그리고 사진처럼 바꾸었습니다. 이용 조건은 <a href="LICENSES.txt">LICENSES.txt</a>에 있습니다.</p></section>
 </main>
 <script src="data.js"></script>
+<script src="sheets.js"></script>
+<script src="ecg.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

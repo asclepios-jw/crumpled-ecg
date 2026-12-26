@@ -1,7 +1,7 @@
 """종이 심전도 사진 -> 유도별 mV 신호. 고전 영상 처리만 쓴다.
 
 아는 것으로 놓는 정보: 양식의 치수(paper.py: 격자 칸의 크기, 줄의 높이, 파형이 시작하는 곳, 유도 차례, 25 mm/s, 10 mm/mV),
-격자는 붉은 계열이고 파형은 검정, 사진은 바로 서 있고 격자 전체가 들어 있음.
+파형은 격자보다 진함, 사진에 격자 전체가 들어 있음. 격자는 붉은색이나 회색, 사진은 옆이나 거꾸로여도 된다.
 쓰지 않는 정보: 사진을 만든 변환, 모서리 좌표, 배율, 원래 신호."""
 import cv2
 import numpy as np
@@ -13,6 +13,7 @@ Q = 10          # 펼친 그림의 해상도(px/mm)
 PAD = 27        # 격자 칸 바깥 여유(mm)
 NX, NY = int((P.GW + 2 * PAD) * Q), int((P.GH + 2 * PAD) * Q)
 SHARP = 2.5     # 번진 선을 조이는 세기(개발용 기록에서 고름)
+
 
 
 class Fail(Exception): pass
@@ -27,7 +28,9 @@ def lines(bgr, s, skip_ink=False):
     if not skip_ink: return np.clip(B(g) - g, -.25, .25)
     r = np.log(cv2.GaussianBlur(bgr[..., 2], (0, 0), .6).astype(np.float32) + 6); m = max(3, int(s / 5)) | 1
     dg, dr = _paper(g, s) - g, _paper(r, s) - r
-    w = 1 - cv2.dilate(((dr > .25) & (dr > .55 * dg)).astype(np.float32), np.ones((m, m)))      # 격자선은 초록에서 훨씬 더 어둡다
+    on = dg > .06; gray = on.any() and np.mean(dr[on] < .5 * dg[on]) < .15                   # 흑백 복사본: 붉은 선이 거의 없다. 색으로 못 가르니 진하기로 가른다
+    T = max(.25, 1.35 * float(np.percentile(dr[on], 85))) if gray else .25
+    w = 1 - cv2.dilate(((dr > T) & (dr > .55 * dg)).astype(np.float32), np.ones((m, m)))      # 격자선은 초록에서 훨씬 더 어둡다
     dg = np.clip(dg, 0, .3); return (dg - B(dg * w) / (B(w) + 1e-3)) * w
 
 
@@ -61,7 +64,8 @@ def _quad(m):
     q = np.array([x[:2] / x[2] for x in pt])
     if cv2.contourArea(q.astype(np.float32), True) < 0: q = q[::-1]
     q = np.roll(q, -int(np.argmin(q.sum(1))), 0)
-    return np.roll(q, -1, 0) if q[1, 0] - q[0, 0] < abs(q[1, 1] - q[0, 1]) else q
+    d = np.linalg.norm(np.roll(q, -1, 0) - q, axis=1)
+    return np.roll(q, -1, 0) if d[0] + d[2] < d[1] + d[3] else q          # 긴 변이 위아래다. 거꾸로인지는 upright()가 본다
 
 
 def _homo(q): return cv2.getPerspectiveTransform(np.array([(0, 0), (P.GW, 0), (P.GW, P.GH), (0, P.GH)], np.float32), q.astype(np.float32))
@@ -208,6 +212,17 @@ def ink_map(img, M):
     return np.clip(1 - r / np.maximum(bg, 8), 0, 1)
 
 
+def upright(M, ink):
+    """거꾸로 찍었으면 돌린다. 줄마다 왼쪽에 있어야 할 1 mV 네모 표시가 어느 쪽에 있는지 본다. 격자는 반 바퀴 돌려도 겹친다."""
+    def score(a):
+        v = []
+        for y in P.ROWS:
+            at = lambda x, y: a[int((y + PAD) * Q) - 8:int((y + PAD) * Q) + 9, int((x + PAD) * Q)].max()
+            v.append(np.mean([at(x, y - 10) for x in (7.5, 8.5, 9.5, 10.5)] + [at(x, y) for x in (4.7, 5.5, 12.5, 13.3)]) - np.mean([at(x, y - 5) for x in (8.5, 9.5)] + [at(x, y - 10) for x in (2.5, 14.5)]))
+        return np.median(v)
+    return (M[::-1, ::-1].copy(), ink[::-1, ::-1].copy()) if score(ink[::-1, ::-1]) > score(ink) + .05 else (M, ink)
+
+
 def _runs(col, th):
     b = np.flatnonzero(np.diff(np.concatenate([[0], (col > th).view(np.int8), [0]])))
     out = []
@@ -274,14 +289,17 @@ def _dil(x, w): return maximum_filter1d(x, w, mode='nearest')
 
 def digitize(img, detail=False):
     """돌려주는 것: {유도: mV 배열(500 Hz, 못 읽은 곳 NaN)}. 격자를 못 찾으면 Fail."""
-    M = flatten(img, refine(img, find_grid(img))); ink = ink_map(img, M)
+    M = flatten(img, refine(img, find_grid(img))); M, ink = upright(M, ink_map(img, M))
     # 파형의 진하기는 사진마다 다르다: 줄 둘레에서 칸마다 가장 진한 값의 중앙값을 기준으로 삼는다
     peak = np.median([np.median(ink[int((r - 12 + PAD) * Q):int((r + 12 + PAD) * Q), int((P.X0 + PAD) * Q):int((P.X0 + 250 + PAD) * Q)].max(0)) for r in P.ROWS])
     if peak < .15: raise Fail('파형을 찾지 못함')
+    # 격자선도 검은 만큼 문턱을 올린다. 붉은 격자에서는 .45가 그대로 쓰이고 진한 흑백 복사본에서만 올라간다
+    ys, xs = np.meshgrid([(y + PAD) * Q for y in range(5, 180, 5) if min(abs(y - r) for r in P.ROWS) > 12], [int((x + PAD) * Q) for x in np.arange(22.5, 264, 5)], indexing='ij')
+    grid = float(np.median(np.max([ink[ys + d, xs] for d in (-1, 0, 1)], 0))); th = max(.45 * peak, grid + .2 * (peak - grid))
     out, px = {}, {}
     for name, r, a, b, _ in P.segments():
         x0, x1 = P.X0 + a * P.SPEED, P.X0 + b * P.SPEED
-        c = to_curve(*track(ink, P.ROWS[r], x0, x1, .45 * peak))
+        c = to_curve(*track(ink, P.ROWS[r], x0, x1, th))
         gx, gy = x0 + (np.arange(len(c)) + .5) / Q, (c + .5) / Q - PAD
         t = x0 + np.arange(round((b - a) * P.FS)) / P.FS * P.SPEED
         ok = np.isfinite(gy); v = np.interp(t, gx, np.where(ok, gy, 0)); bad = np.interp(t, gx, ~ok) > 0

@@ -4,6 +4,7 @@ from scipy.ndimage import gaussian_filter1d, uniform_filter1d
 from scipy.signal import butter, find_peaks, sosfiltfilt
 from . import paper as P
 FS = P.FS
+TRUST = .30      # mismatch()가 이보다 크면 믿기 어렵다고 알린다(개발용 45명에서 고름)
 PAR = dict(lp=40.0, on=.055, off=.05, hold=6, sm=.006)      # 개발용 45건의 원래 신호로 고른 값
 
 
@@ -85,3 +86,14 @@ def measure(L, par=PAR, detail=False):
     out['qrs'] = float(q)
     if detail: out |= dict(v=v, a=a, b=b, n=len(good), beats=good, h=h)
     return out
+
+
+def mismatch(L):
+    """원래 신호 없이 알 수 있는 어긋남. 종이에는 서로 맞아야 하는 것이 세 가지 있다:
+    II는 두 번 인쇄된다 / I + III = II / aVR + aVL + aVF = 0 (마지막 둘은 같은 시각에 잰 유도라서).
+    세 어긋남(RMS)의 합을 파형 높이의 중앙값으로 나눈다. 클수록 되살린 파형을 믿기 어렵다. 못 구하면 None."""
+    L = {k: fill(v) for k, v in L.items()}; n = round(2.5 * FS)
+    if any(L.get(k) is None for k in ('I', 'II', 'III', 'aVR', 'aVL', 'aVF', 'R')): return None
+    L = {k: v - np.median(v) for k, v in L.items() if v is not None}; rms = lambda x: float(np.sqrt(np.mean((x - np.median(x)) ** 2)))
+    size = float(np.median([np.percentile(np.abs(v), 98) for v in L.values()]))
+    return (rms(L['II'] - L['R'][:n]) + rms(L['I'] + L['III'] - L['II']) + rms(L['aVR'] + L['aVL'] + L['aVF'])) / max(size, .05)

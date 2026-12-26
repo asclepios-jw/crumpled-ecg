@@ -30,8 +30,8 @@ def trace(sig, seg):
     return np.column_stack([X0 + i / FS * SPEED, ROWS[r] - sig[k, i] * GAIN])
 
 
-def render(sig, label='', ppm=10):
-    """12 x 5000 (mV) 신호를 종이 그림(BGR)으로."""
+def render(sig, label='', ppm=10, copy=0):
+    """12 x 5000 (mV) 신호를 종이 그림(BGR)으로. copy=1이면 옅은 흑백 복사본, 2면 진한 것: 격자는 회색, 선은 거칠고 잡티가 있다."""
     img = np.full((round(H * ppm), round(W * ppm), 3), PAPER, np.uint8)
     S = 16
 
@@ -51,4 +51,9 @@ def render(sig, label='', ppm=10):
         text('II' if s[0] == 'R' else s[0], X0 + s[2] * SPEED + 1.5, ROWS[s[1]] - 15, 3)
     text(label, 0, -5, 3)
     text('25 mm/s   10 mm/mV', 205, -5, 3)
+    if copy:
+        g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).astype(np.float32); r = np.random.default_rng(int(abs(sig).sum() * 1000) % 2 ** 32)
+        n = cv2.GaussianBlur(r.normal(0, 1, g.shape).astype(np.float32), (0, 0), 1.2); g = g + 14 * n / n.std() * (g < 245)      # 선이 거칠어진다
+        g = 255 / (1 + np.exp(-(g - (128, 168)[copy - 1]) / 26)); g = np.where(r.random(g.shape) < 2e-5, 40, g).astype(np.float32)                     # 대비가 세지고 잡티가 남는다
+        img = cv2.cvtColor(np.clip(cv2.GaussianBlur(g, (0, 0), .8), 0, 250).astype(np.uint8), cv2.COLOR_GRAY2BGR)
     return img
