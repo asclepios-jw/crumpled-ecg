@@ -1,0 +1,4258 @@
+{
+ "seed": 20261226,
+ "dropped": {
+  "pacemaker": 291,
+  "no_value": 0
+ },
+ "patients_per_cell": {
+  "60-100|100-119": 3412,
+  "60-100|<100": 10191,
+  "60-100|>=120": 1219,
+  "<60|100-119": 1060,
+  "<60|<100": 2067,
+  "<60|>=120": 308,
+  ">100|100-119": 210,
+  ">100|<100": 1009,
+  ">100|>=120": 148
+ },
+ "splits": {
+  "dev": [
+   {
+    "id": 172,
+    "file": "records500/00000/00172_hr",
+    "hr": 80.0,
+    "qrs": 136.0,
+    "hr_glasgow": 80.0,
+    "qrs_glasgow": 134.0,
+    "qrs_ecgdeli": 198.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 310,
+    "file": "records500/00000/00310_hr",
+    "hr": 59.0,
+    "qrs": 154.0,
+    "hr_glasgow": 59.0,
+    "qrs_glasgow": 162.0,
+    "qrs_ecgdeli": 196.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 844,
+    "file": "records500/00000/00844_hr",
+    "hr": 77.0,
+    "qrs": 110.0,
+    "hr_glasgow": 76.0,
+    "qrs_glasgow": 106.0,
+    "qrs_ecgdeli": 180.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 1583,
+    "file": "records500/01000/01583_hr",
+    "hr": 54.0,
+    "qrs": 96.0,
+    "hr_glasgow": 54.0,
+    "qrs_glasgow": 100.0,
+    "qrs_ecgdeli": 158.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 2120,
+    "file": "records500/02000/02120_hr",
+    "hr": 59.0,
+    "qrs": 122.0,
+    "hr_glasgow": 59.0,
+    "qrs_glasgow": 126.0,
+    "qrs_ecgdeli": 170.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 2656,
+    "file": "records500/02000/02656_hr",
+    "hr": 102.0,
+    "qrs": 82.0,
+    "hr_glasgow": 102.0,
+    "qrs_glasgow": 86.0,
+    "qrs_ecgdeli": 154.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 3223,
+    "file": "records500/03000/03223_hr",
+    "hr": 56.0,
+    "qrs": 94.0,
+    "hr_glasgow": 55.0,
+    "qrs_glasgow": 92.0,
+    "qrs_ecgdeli": 160.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 3336,
+    "file": "records500/03000/03336_hr",
+    "hr": 99.0,
+    "qrs": 86.0,
+    "hr_glasgow": 99.0,
+    "qrs_glasgow": 94.0,
+    "qrs_ecgdeli": 150.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 3503,
+    "file": "records500/03000/03503_hr",
+    "hr": 118.0,
+    "qrs": 122.0,
+    "hr_glasgow": 118.0,
+    "qrs_glasgow": 124.0,
+    "qrs_ecgdeli": 166.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 4838,
+    "file": "records500/04000/04838_hr",
+    "hr": 50.0,
+    "qrs": 102.0,
+    "hr_glasgow": 49.0,
+    "qrs_glasgow": 100.0,
+    "qrs_ecgdeli": 194.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 5520,
+    "file": "records500/05000/05520_hr",
+    "hr": 106.0,
+    "qrs": 104.0,
+    "hr_glasgow": 105.0,
+    "qrs_glasgow": 104.0,
+    "qrs_ecgdeli": 158.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 5884,
+    "file": "records500/05000/05884_hr",
+    "hr": 121.0,
+    "qrs": 114.0,
+    "hr_glasgow": 120.0,
+    "qrs_glasgow": 122.0,
+    "qrs_ecgdeli": 183.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 5887,
+    "file": "records500/05000/05887_hr",
+    "hr": 50.0,
+    "qrs": 94.0,
+    "hr_glasgow": 50.0,
+    "qrs_glasgow": 96.0,
+    "qrs_ecgdeli": 158.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 6530,
+    "file": "records500/06000/06530_hr",
+    "hr": 102.0,
+    "qrs": 158.0,
+    "hr_glasgow": 101.0,
+    "qrs_glasgow": 164.0,
+    "qrs_ecgdeli": 198.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 6819,
+    "file": "records500/06000/06819_hr",
+    "hr": 106.0,
+    "qrs": 104.0,
+    "hr_glasgow": 105.0,
+    "qrs_glasgow": 122.0,
+    "qrs_ecgdeli": 184.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 7009,
+    "file": "records500/07000/07009_hr",
+    "hr": 83.0,
+    "qrs": 112.0,
+    "hr_glasgow": 82.0,
+    "qrs_glasgow": 110.0,
+    "qrs_ecgdeli": 177.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 7357,
+    "file": "records500/07000/07357_hr",
+    "hr": 64.0,
+    "qrs": 90.0,
+    "hr_glasgow": 64.0,
+    "qrs_glasgow": 102.0,
+    "qrs_ecgdeli": 160.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 8810,
+    "file": "records500/08000/08810_hr",
+    "hr": 75.0,
+    "qrs": 106.0,
+    "hr_glasgow": 74.0,
+    "qrs_glasgow": 112.0,
+    "qrs_ecgdeli": 208.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 10094,
+    "file": "records500/10000/10094_hr",
+    "hr": 60.0,
+    "qrs": 74.0,
+    "hr_glasgow": 60.0,
+    "qrs_glasgow": 80.0,
+    "qrs_ecgdeli": 147.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 10137,
+    "file": "records500/10000/10137_hr",
+    "hr": 107.0,
+    "qrs": 74.0,
+    "hr_glasgow": 109.0,
+    "qrs_glasgow": 80.0,
+    "qrs_ecgdeli": 158.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 10274,
+    "file": "records500/10000/10274_hr",
+    "hr": 107.0,
+    "qrs": 128.0,
+    "hr_glasgow": 107.0,
+    "qrs_glasgow": 128.0,
+    "qrs_ecgdeli": 147.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 10301,
+    "file": "records500/10000/10301_hr",
+    "hr": 101.0,
+    "qrs": 120.0,
+    "hr_glasgow": 101.0,
+    "qrs_glasgow": 126.0,
+    "qrs_ecgdeli": 208.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 11039,
+    "file": "records500/11000/11039_hr",
+    "hr": 68.0,
+    "qrs": 108.0,
+    "hr_glasgow": 68.0,
+    "qrs_glasgow": 106.0,
+    "qrs_ecgdeli": 132.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 11103,
+    "file": "records500/11000/11103_hr",
+    "hr": 53.0,
+    "qrs": 142.0,
+    "hr_glasgow": 52.0,
+    "qrs_glasgow": 150.0,
+    "qrs_ecgdeli": 158.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 12658,
+    "file": "records500/12000/12658_hr",
+    "hr": 110.0,
+    "qrs": 82.0,
+    "hr_glasgow": 109.0,
+    "qrs_glasgow": 88.0,
+    "qrs_ecgdeli": 136.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 13277,
+    "file": "records500/13000/13277_hr",
+    "hr": 113.0,
+    "qrs": 160.0,
+    "hr_glasgow": 112.0,
+    "qrs_glasgow": 150.0,
+    "qrs_ecgdeli": 195.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 14677,
+    "file": "records500/14000/14677_hr",
+    "hr": 111.0,
+    "qrs": 112.0,
+    "hr_glasgow": 111.0,
+    "qrs_glasgow": 118.0,
+    "qrs_ecgdeli": 188.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 15022,
+    "file": "records500/15000/15022_hr",
+    "hr": 103.0,
+    "qrs": 96.0,
+    "hr_glasgow": 102.0,
+    "qrs_glasgow": 98.0,
+    "qrs_ecgdeli": 172.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 15637,
+    "file": "records500/15000/15637_hr",
+    "hr": 68.0,
+    "qrs": 84.0,
+    "hr_glasgow": 67.0,
+    "qrs_glasgow": 86.0,
+    "qrs_ecgdeli": 149.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 16151,
+    "file": "records500/16000/16151_hr",
+    "hr": 27.0,
+    "qrs": 168.0,
+    "hr_glasgow": 27.0,
+    "qrs_glasgow": 156.0,
+    "qrs_ecgdeli": 228.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 16263,
+    "file": "records500/16000/16263_hr",
+    "hr": 116.0,
+    "qrs": 102.0,
+    "hr_glasgow": 115.0,
+    "qrs_glasgow": 88.0,
+    "qrs_ecgdeli": 156.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 16789,
+    "file": "records500/16000/16789_hr",
+    "hr": 57.0,
+    "qrs": 116.0,
+    "hr_glasgow": 56.0,
+    "qrs_glasgow": 118.0,
+    "qrs_ecgdeli": 166.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 17199,
+    "file": "records500/17000/17199_hr",
+    "hr": 58.0,
+    "qrs": 100.0,
+    "hr_glasgow": 58.0,
+    "qrs_glasgow": 102.0,
+    "qrs_ecgdeli": 168.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 18253,
+    "file": "records500/18000/18253_hr",
+    "hr": 57.0,
+    "qrs": 96.0,
+    "hr_glasgow": 57.0,
+    "qrs_glasgow": 100.0,
+    "qrs_ecgdeli": 162.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 18286,
+    "file": "records500/18000/18286_hr",
+    "hr": 54.0,
+    "qrs": 82.0,
+    "hr_glasgow": 53.0,
+    "qrs_glasgow": 90.0,
+    "qrs_ecgdeli": 156.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 18911,
+    "file": "records500/18000/18911_hr",
+    "hr": 77.0,
+    "qrs": 130.0,
+    "hr_glasgow": 77.0,
+    "qrs_glasgow": 130.0,
+    "qrs_ecgdeli": 168.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 18933,
+    "file": "records500/18000/18933_hr",
+    "hr": 56.0,
+    "qrs": 106.0,
+    "hr_glasgow": 56.0,
+    "qrs_glasgow": 110.0,
+    "qrs_ecgdeli": 148.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 19194,
+    "file": "records500/19000/19194_hr",
+    "hr": 62.0,
+    "qrs": 120.0,
+    "hr_glasgow": 61.0,
+    "qrs_glasgow": 120.0,
+    "qrs_ecgdeli": 161.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 19494,
+    "file": "records500/19000/19494_hr",
+    "hr": 70.0,
+    "qrs": 156.0,
+    "hr_glasgow": 70.0,
+    "qrs_glasgow": 162.0,
+    "qrs_ecgdeli": 144.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 20089,
+    "file": "records500/20000/20089_hr",
+    "hr": 52.0,
+    "qrs": 108.0,
+    "hr_glasgow": 52.0,
+    "qrs_glasgow": 98.0,
+    "qrs_ecgdeli": 156.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 20146,
+    "file": "records500/20000/20146_hr",
+    "hr": 63.0,
+    "qrs": 122.0,
+    "hr_glasgow": 63.0,
+    "qrs_glasgow": 124.0,
+    "qrs_ecgdeli": 171.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 20248,
+    "file": "records500/20000/20248_hr",
+    "hr": 58.0,
+    "qrs": 148.0,
+    "hr_glasgow": 57.0,
+    "qrs_glasgow": 150.0,
+    "qrs_ecgdeli": 188.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 20844,
+    "file": "records500/20000/20844_hr",
+    "hr": 90.0,
+    "qrs": 112.0,
+    "hr_glasgow": 89.0,
+    "qrs_glasgow": 106.0,
+    "qrs_ecgdeli": 170.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 21161,
+    "file": "records500/21000/21161_hr",
+    "hr": 82.0,
+    "qrs": 84.0,
+    "hr_glasgow": 82.0,
+    "qrs_glasgow": 88.0,
+    "qrs_ecgdeli": 148.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 21767,
+    "file": "records500/21000/21767_hr",
+    "hr": 120.0,
+    "qrs": 78.0,
+    "hr_glasgow": 119.0,
+    "qrs_glasgow": 76.0,
+    "qrs_ecgdeli": 146.0,
+    "cell": ">100|<100"
+   }
+  ],
+  "eval1": [
+   {
+    "id": 82,
+    "file": "records500/00000/00082_hr",
+    "hr": 60.0,
+    "qrs": 88.0,
+    "hr_glasgow": 59.0,
+    "qrs_glasgow": 92.0,
+    "qrs_ecgdeli": 155.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 288,
+    "file": "records500/00000/00288_hr",
+    "hr": 52.0,
+    "qrs": 84.0,
+    "hr_glasgow": 52.0,
+    "qrs_glasgow": 88.0,
+    "qrs_ecgdeli": 132.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 500,
+    "file": "records500/00000/00500_hr",
+    "hr": 169.0,
+    "qrs": 114.0,
+    "hr_glasgow": 169.0,
+    "qrs_glasgow": 118.0,
+    "qrs_ecgdeli": 189.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 517,
+    "file": "records500/00000/00517_hr",
+    "hr": 127.0,
+    "qrs": 142.0,
+    "hr_glasgow": 129.0,
+    "qrs_glasgow": 140.0,
+    "qrs_ecgdeli": 206.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 538,
+    "file": "records500/00000/00538_hr",
+    "hr": 66.0,
+    "qrs": 86.0,
+    "hr_glasgow": 66.0,
+    "qrs_glasgow": 88.0,
+    "qrs_ecgdeli": 154.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 775,
+    "file": "records500/00000/00775_hr",
+    "hr": 55.0,
+    "qrs": 92.0,
+    "hr_glasgow": 54.0,
+    "qrs_glasgow": 92.0,
+    "qrs_ecgdeli": 160.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 921,
+    "file": "records500/00000/00921_hr",
+    "hr": 61.0,
+    "qrs": 112.0,
+    "hr_glasgow": 61.0,
+    "qrs_glasgow": 102.0,
+    "qrs_ecgdeli": 174.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 1234,
+    "file": "records500/01000/01234_hr",
+    "hr": 114.0,
+    "qrs": 94.0,
+    "hr_glasgow": 114.0,
+    "qrs_glasgow": 98.0,
+    "qrs_ecgdeli": 150.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 1273,
+    "file": "records500/01000/01273_hr",
+    "hr": 63.0,
+    "qrs": 88.0,
+    "hr_glasgow": 62.0,
+    "qrs_glasgow": 86.0,
+    "qrs_ecgdeli": 142.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 1347,
+    "file": "records500/01000/01347_hr",
+    "hr": 54.0,
+    "qrs": 114.0,
+    "hr_glasgow": 53.0,
+    "qrs_glasgow": 114.0,
+    "qrs_ecgdeli": 162.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 1628,
+    "file": "records500/01000/01628_hr",
+    "hr": 105.0,
+    "qrs": 92.0,
+    "hr_glasgow": 104.0,
+    "qrs_glasgow": 90.0,
+    "qrs_ecgdeli": 152.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 1930,
+    "file": "records500/01000/01930_hr",
+    "hr": 126.0,
+    "qrs": 84.0,
+    "hr_glasgow": 126.0,
+    "qrs_glasgow": 92.0,
+    "qrs_ecgdeli": 162.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 1986,
+    "file": "records500/01000/01986_hr",
+    "hr": 119.0,
+    "qrs": 136.0,
+    "hr_glasgow": 119.0,
+    "qrs_glasgow": 122.0,
+    "qrs_ecgdeli": 210.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 2207,
+    "file": "records500/02000/02207_hr",
+    "hr": 62.0,
+    "qrs": 104.0,
+    "hr_glasgow": 61.0,
+    "qrs_glasgow": 104.0,
+    "qrs_ecgdeli": 153.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 2530,
+    "file": "records500/02000/02530_hr",
+    "hr": 177.0,
+    "qrs": 100.0,
+    "hr_glasgow": 176.0,
+    "qrs_glasgow": 112.0,
+    "qrs_ecgdeli": 176.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 2600,
+    "file": "records500/02000/02600_hr",
+    "hr": 50.0,
+    "qrs": 100.0,
+    "hr_glasgow": 50.0,
+    "qrs_glasgow": 100.0,
+    "qrs_ecgdeli": 173.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 2906,
+    "file": "records500/02000/02906_hr",
+    "hr": 68.0,
+    "qrs": 136.0,
+    "hr_glasgow": 67.0,
+    "qrs_glasgow": 146.0,
+    "qrs_ecgdeli": 200.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 3029,
+    "file": "records500/03000/03029_hr",
+    "hr": 55.0,
+    "qrs": 128.0,
+    "hr_glasgow": 54.0,
+    "qrs_glasgow": 128.0,
+    "qrs_ecgdeli": 186.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 3037,
+    "file": "records500/03000/03037_hr",
+    "hr": 56.0,
+    "qrs": 160.0,
+    "hr_glasgow": 55.0,
+    "qrs_glasgow": 150.0,
+    "qrs_ecgdeli": 238.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 3390,
+    "file": "records500/03000/03390_hr",
+    "hr": 50.0,
+    "qrs": 114.0,
+    "hr_glasgow": 49.0,
+    "qrs_glasgow": 112.0,
+    "qrs_ecgdeli": 166.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 3455,
+    "file": "records500/03000/03455_hr",
+    "hr": 90.0,
+    "qrs": 160.0,
+    "hr_glasgow": 89.0,
+    "qrs_glasgow": 162.0,
+    "qrs_ecgdeli": 180.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 3473,
+    "file": "records500/03000/03473_hr",
+    "hr": 92.0,
+    "qrs": 110.0,
+    "hr_glasgow": 91.0,
+    "qrs_glasgow": 108.0,
+    "qrs_ecgdeli": 188.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 3981,
+    "file": "records500/03000/03981_hr",
+    "hr": 63.0,
+    "qrs": 104.0,
+    "hr_glasgow": 62.0,
+    "qrs_glasgow": 100.0,
+    "qrs_ecgdeli": 172.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 4309,
+    "file": "records500/04000/04309_hr",
+    "hr": 83.0,
+    "qrs": 94.0,
+    "hr_glasgow": 83.0,
+    "qrs_glasgow": 100.0,
+    "qrs_ecgdeli": 169.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 4350,
+    "file": "records500/04000/04350_hr",
+    "hr": 103.0,
+    "qrs": 82.0,
+    "hr_glasgow": 102.0,
+    "qrs_glasgow": 86.0,
+    "qrs_ecgdeli": 152.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 4571,
+    "file": "records500/04000/04571_hr",
+    "hr": 115.0,
+    "qrs": 128.0,
+    "hr_glasgow": 114.0,
+    "qrs_glasgow": 130.0,
+    "qrs_ecgdeli": 198.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 4582,
+    "file": "records500/04000/04582_hr",
+    "hr": 56.0,
+    "qrs": 152.0,
+    "hr_glasgow": 56.0,
+    "qrs_glasgow": 138.0,
+    "qrs_ecgdeli": 194.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 4618,
+    "file": "records500/04000/04618_hr",
+    "hr": 89.0,
+    "qrs": 124.0,
+    "hr_glasgow": 89.0,
+    "qrs_glasgow": 118.0,
+    "qrs_ecgdeli": 213.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 4816,
+    "file": "records500/04000/04816_hr",
+    "hr": 79.0,
+    "qrs": 124.0,
+    "hr_glasgow": 78.0,
+    "qrs_glasgow": 124.0,
+    "qrs_ecgdeli": 170.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 4971,
+    "file": "records500/04000/04971_hr",
+    "hr": 67.0,
+    "qrs": 102.0,
+    "hr_glasgow": 66.0,
+    "qrs_glasgow": 102.0,
+    "qrs_ecgdeli": 158.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 4984,
+    "file": "records500/04000/04984_hr",
+    "hr": 67.0,
+    "qrs": 132.0,
+    "hr_glasgow": 66.0,
+    "qrs_glasgow": 138.0,
+    "qrs_ecgdeli": 194.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 5151,
+    "file": "records500/05000/05151_hr",
+    "hr": 53.0,
+    "qrs": 100.0,
+    "hr_glasgow": 53.0,
+    "qrs_glasgow": 92.0,
+    "qrs_ecgdeli": 162.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 5240,
+    "file": "records500/05000/05240_hr",
+    "hr": 56.0,
+    "qrs": 152.0,
+    "hr_glasgow": 56.0,
+    "qrs_glasgow": 152.0,
+    "qrs_ecgdeli": 196.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 5571,
+    "file": "records500/05000/05571_hr",
+    "hr": 106.0,
+    "qrs": 78.0,
+    "hr_glasgow": 106.0,
+    "qrs_glasgow": 76.0,
+    "qrs_ecgdeli": 131.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 5859,
+    "file": "records500/05000/05859_hr",
+    "hr": 156.0,
+    "qrs": 84.0,
+    "hr_glasgow": 155.0,
+    "qrs_glasgow": 84.0,
+    "qrs_ecgdeli": 130.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 6275,
+    "file": "records500/06000/06275_hr",
+    "hr": 45.0,
+    "qrs": 118.0,
+    "hr_glasgow": 44.0,
+    "qrs_glasgow": 98.0,
+    "qrs_ecgdeli": 182.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 6298,
+    "file": "records500/06000/06298_hr",
+    "hr": 60.0,
+    "qrs": 106.0,
+    "hr_glasgow": 59.0,
+    "qrs_glasgow": 110.0,
+    "qrs_ecgdeli": 148.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 6897,
+    "file": "records500/06000/06897_hr",
+    "hr": 77.0,
+    "qrs": 74.0,
+    "hr_glasgow": 77.0,
+    "qrs_glasgow": 80.0,
+    "qrs_ecgdeli": 130.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 7008,
+    "file": "records500/07000/07008_hr",
+    "hr": 90.0,
+    "qrs": 80.0,
+    "hr_glasgow": 90.0,
+    "qrs_glasgow": 80.0,
+    "qrs_ecgdeli": 134.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 7229,
+    "file": "records500/07000/07229_hr",
+    "hr": 73.0,
+    "qrs": 114.0,
+    "hr_glasgow": 72.0,
+    "qrs_glasgow": 110.0,
+    "qrs_ecgdeli": 172.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 7829,
+    "file": "records500/07000/07829_hr",
+    "hr": 131.0,
+    "qrs": 114.0,
+    "hr_glasgow": 130.0,
+    "qrs_glasgow": 124.0,
+    "qrs_ecgdeli": 184.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 7857,
+    "file": "records500/07000/07857_hr",
+    "hr": 55.0,
+    "qrs": 86.0,
+    "hr_glasgow": 55.0,
+    "qrs_glasgow": 92.0,
+    "qrs_ecgdeli": 166.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 7880,
+    "file": "records500/07000/07880_hr",
+    "hr": 58.0,
+    "qrs": 92.0,
+    "hr_glasgow": 58.0,
+    "qrs_glasgow": 90.0,
+    "qrs_ecgdeli": 150.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 7912,
+    "file": "records500/07000/07912_hr",
+    "hr": 59.0,
+    "qrs": 92.0,
+    "hr_glasgow": 59.0,
+    "qrs_glasgow": 92.0,
+    "qrs_ecgdeli": 155.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 8172,
+    "file": "records500/08000/08172_hr",
+    "hr": 112.0,
+    "qrs": 80.0,
+    "hr_glasgow": 112.0,
+    "qrs_glasgow": 80.0,
+    "qrs_ecgdeli": 144.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 8271,
+    "file": "records500/08000/08271_hr",
+    "hr": 86.0,
+    "qrs": 126.0,
+    "hr_glasgow": 85.0,
+    "qrs_glasgow": 120.0,
+    "qrs_ecgdeli": 199.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 8476,
+    "file": "records500/08000/08476_hr",
+    "hr": 104.0,
+    "qrs": 110.0,
+    "hr_glasgow": 103.0,
+    "qrs_glasgow": 114.0,
+    "qrs_ecgdeli": 180.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 8485,
+    "file": "records500/08000/08485_hr",
+    "hr": 42.0,
+    "qrs": 124.0,
+    "hr_glasgow": 41.0,
+    "qrs_glasgow": 120.0,
+    "qrs_ecgdeli": 154.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 8510,
+    "file": "records500/08000/08510_hr",
+    "hr": 58.0,
+    "qrs": 74.0,
+    "hr_glasgow": 57.0,
+    "qrs_glasgow": 78.0,
+    "qrs_ecgdeli": 150.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 8587,
+    "file": "records500/08000/08587_hr",
+    "hr": 55.0,
+    "qrs": 116.0,
+    "hr_glasgow": 55.0,
+    "qrs_glasgow": 114.0,
+    "qrs_ecgdeli": 162.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 8651,
+    "file": "records500/08000/08651_hr",
+    "hr": 81.0,
+    "qrs": 104.0,
+    "hr_glasgow": 80.0,
+    "qrs_glasgow": 104.0,
+    "qrs_ecgdeli": 182.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 8721,
+    "file": "records500/08000/08721_hr",
+    "hr": 46.0,
+    "qrs": 118.0,
+    "hr_glasgow": 46.0,
+    "qrs_glasgow": 130.0,
+    "qrs_ecgdeli": 206.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 9064,
+    "file": "records500/09000/09064_hr",
+    "hr": 57.0,
+    "qrs": 172.0,
+    "hr_glasgow": 56.0,
+    "qrs_glasgow": 174.0,
+    "qrs_ecgdeli": 200.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 9283,
+    "file": "records500/09000/09283_hr",
+    "hr": 48.0,
+    "qrs": 98.0,
+    "hr_glasgow": 47.0,
+    "qrs_glasgow": 120.0,
+    "qrs_ecgdeli": 189.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 9290,
+    "file": "records500/09000/09290_hr",
+    "hr": 126.0,
+    "qrs": 102.0,
+    "hr_glasgow": 126.0,
+    "qrs_glasgow": 108.0,
+    "qrs_ecgdeli": 132.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 9549,
+    "file": "records500/09000/09549_hr",
+    "hr": 104.0,
+    "qrs": 120.0,
+    "hr_glasgow": 105.0,
+    "qrs_glasgow": 126.0,
+    "qrs_ecgdeli": 194.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 9563,
+    "file": "records500/09000/09563_hr",
+    "hr": 118.0,
+    "qrs": 108.0,
+    "hr_glasgow": 118.0,
+    "qrs_glasgow": 104.0,
+    "qrs_ecgdeli": 176.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 9605,
+    "file": "records500/09000/09605_hr",
+    "hr": 75.0,
+    "qrs": 90.0,
+    "hr_glasgow": 74.0,
+    "qrs_glasgow": 88.0,
+    "qrs_ecgdeli": 175.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 9690,
+    "file": "records500/09000/09690_hr",
+    "hr": 53.0,
+    "qrs": 136.0,
+    "hr_glasgow": 53.0,
+    "qrs_glasgow": 140.0,
+    "qrs_ecgdeli": 185.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 9748,
+    "file": "records500/09000/09748_hr",
+    "hr": 55.0,
+    "qrs": 104.0,
+    "hr_glasgow": 55.0,
+    "qrs_glasgow": 96.0,
+    "qrs_ecgdeli": 188.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 9932,
+    "file": "records500/09000/09932_hr",
+    "hr": 101.0,
+    "qrs": 128.0,
+    "hr_glasgow": 101.0,
+    "qrs_glasgow": 136.0,
+    "qrs_ecgdeli": 186.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 10000,
+    "file": "records500/10000/10000_hr",
+    "hr": 59.0,
+    "qrs": 98.0,
+    "hr_glasgow": 58.0,
+    "qrs_glasgow": 98.0,
+    "qrs_ecgdeli": 160.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 10040,
+    "file": "records500/10000/10040_hr",
+    "hr": 69.0,
+    "qrs": 102.0,
+    "hr_glasgow": 68.0,
+    "qrs_glasgow": 98.0,
+    "qrs_ecgdeli": 160.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 10051,
+    "file": "records500/10000/10051_hr",
+    "hr": 107.0,
+    "qrs": 144.0,
+    "hr_glasgow": 106.0,
+    "qrs_glasgow": 142.0,
+    "qrs_ecgdeli": 196.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 11109,
+    "file": "records500/11000/11109_hr",
+    "hr": 78.0,
+    "qrs": 138.0,
+    "hr_glasgow": 77.0,
+    "qrs_glasgow": 140.0,
+    "qrs_ecgdeli": 154.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 11255,
+    "file": "records500/11000/11255_hr",
+    "hr": 57.0,
+    "qrs": 100.0,
+    "hr_glasgow": 56.0,
+    "qrs_glasgow": 98.0,
+    "qrs_ecgdeli": 172.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 11303,
+    "file": "records500/11000/11303_hr",
+    "hr": 111.0,
+    "qrs": 128.0,
+    "hr_glasgow": 110.0,
+    "qrs_glasgow": 120.0,
+    "qrs_ecgdeli": 180.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 11562,
+    "file": "records500/11000/11562_hr",
+    "hr": 89.0,
+    "qrs": 98.0,
+    "hr_glasgow": 89.0,
+    "qrs_glasgow": 106.0,
+    "qrs_ecgdeli": 160.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 11620,
+    "file": "records500/11000/11620_hr",
+    "hr": 101.0,
+    "qrs": 110.0,
+    "hr_glasgow": 101.0,
+    "qrs_glasgow": 118.0,
+    "qrs_ecgdeli": 158.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 12267,
+    "file": "records500/12000/12267_hr",
+    "hr": 71.0,
+    "qrs": 108.0,
+    "hr_glasgow": 70.0,
+    "qrs_glasgow": 114.0,
+    "qrs_ecgdeli": 178.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 12370,
+    "file": "records500/12000/12370_hr",
+    "hr": 56.0,
+    "qrs": 84.0,
+    "hr_glasgow": 56.0,
+    "qrs_glasgow": 78.0,
+    "qrs_ecgdeli": 138.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 12826,
+    "file": "records500/12000/12826_hr",
+    "hr": 101.0,
+    "qrs": 150.0,
+    "hr_glasgow": 101.0,
+    "qrs_glasgow": 134.0,
+    "qrs_ecgdeli": 212.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 12891,
+    "file": "records500/12000/12891_hr",
+    "hr": 147.0,
+    "qrs": 116.0,
+    "hr_glasgow": 147.0,
+    "qrs_glasgow": 124.0,
+    "qrs_ecgdeli": 183.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 12939,
+    "file": "records500/12000/12939_hr",
+    "hr": 109.0,
+    "qrs": 108.0,
+    "hr_glasgow": 107.0,
+    "qrs_glasgow": 106.0,
+    "qrs_ecgdeli": 165.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 13008,
+    "file": "records500/13000/13008_hr",
+    "hr": 73.0,
+    "qrs": 90.0,
+    "hr_glasgow": 72.0,
+    "qrs_glasgow": 90.0,
+    "qrs_ecgdeli": 162.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 13094,
+    "file": "records500/13000/13094_hr",
+    "hr": 117.0,
+    "qrs": 128.0,
+    "hr_glasgow": 116.0,
+    "qrs_glasgow": 130.0,
+    "qrs_ecgdeli": 201.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 13112,
+    "file": "records500/13000/13112_hr",
+    "hr": 170.0,
+    "qrs": 124.0,
+    "hr_glasgow": 170.0,
+    "qrs_glasgow": 138.0,
+    "qrs_ecgdeli": 206.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 13155,
+    "file": "records500/13000/13155_hr",
+    "hr": 146.0,
+    "qrs": 94.0,
+    "hr_glasgow": 146.0,
+    "qrs_glasgow": 152.0,
+    "qrs_ecgdeli": 166.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 13253,
+    "file": "records500/13000/13253_hr",
+    "hr": 67.0,
+    "qrs": 124.0,
+    "hr_glasgow": 67.0,
+    "qrs_glasgow": 128.0,
+    "qrs_ecgdeli": 182.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 13516,
+    "file": "records500/13000/13516_hr",
+    "hr": 106.0,
+    "qrs": 76.0,
+    "hr_glasgow": 106.0,
+    "qrs_glasgow": 92.0,
+    "qrs_ecgdeli": 170.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 13606,
+    "file": "records500/13000/13606_hr",
+    "hr": 104.0,
+    "qrs": 102.0,
+    "hr_glasgow": 103.0,
+    "qrs_glasgow": 106.0,
+    "qrs_ecgdeli": 156.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 13739,
+    "file": "records500/13000/13739_hr",
+    "hr": 48.0,
+    "qrs": 102.0,
+    "hr_glasgow": 47.0,
+    "qrs_glasgow": 100.0,
+    "qrs_ecgdeli": 180.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 13934,
+    "file": "records500/13000/13934_hr",
+    "hr": 44.0,
+    "qrs": 120.0,
+    "hr_glasgow": 44.0,
+    "qrs_glasgow": 110.0,
+    "qrs_ecgdeli": 156.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 14102,
+    "file": "records500/14000/14102_hr",
+    "hr": 171.0,
+    "qrs": 90.0,
+    "hr_glasgow": 170.0,
+    "qrs_glasgow": 96.0,
+    "qrs_ecgdeli": 182.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 14431,
+    "file": "records500/14000/14431_hr",
+    "hr": 62.0,
+    "qrs": 132.0,
+    "hr_glasgow": 61.0,
+    "qrs_glasgow": 138.0,
+    "qrs_ecgdeli": 158.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 14559,
+    "file": "records500/14000/14559_hr",
+    "hr": 87.0,
+    "qrs": 102.0,
+    "hr_glasgow": 86.0,
+    "qrs_glasgow": 100.0,
+    "qrs_ecgdeli": 165.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 14989,
+    "file": "records500/14000/14989_hr",
+    "hr": 123.0,
+    "qrs": 74.0,
+    "hr_glasgow": 122.0,
+    "qrs_glasgow": 74.0,
+    "qrs_ecgdeli": 146.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 15129,
+    "file": "records500/15000/15129_hr",
+    "hr": 59.0,
+    "qrs": 140.0,
+    "hr_glasgow": 58.0,
+    "qrs_glasgow": 146.0,
+    "qrs_ecgdeli": 235.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 15621,
+    "file": "records500/15000/15621_hr",
+    "hr": 52.0,
+    "qrs": 92.0,
+    "hr_glasgow": 52.0,
+    "qrs_glasgow": 94.0,
+    "qrs_ecgdeli": 166.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 16038,
+    "file": "records500/16000/16038_hr",
+    "hr": 104.0,
+    "qrs": 106.0,
+    "hr_glasgow": 104.0,
+    "qrs_glasgow": 108.0,
+    "qrs_ecgdeli": 182.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 16189,
+    "file": "records500/16000/16189_hr",
+    "hr": 59.0,
+    "qrs": 146.0,
+    "hr_glasgow": 58.0,
+    "qrs_glasgow": 148.0,
+    "qrs_ecgdeli": 213.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 16260,
+    "file": "records500/16000/16260_hr",
+    "hr": 81.0,
+    "qrs": 128.0,
+    "hr_glasgow": 80.0,
+    "qrs_glasgow": 118.0,
+    "qrs_ecgdeli": 198.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 16469,
+    "file": "records500/16000/16469_hr",
+    "hr": 106.0,
+    "qrs": 80.0,
+    "hr_glasgow": 106.0,
+    "qrs_glasgow": 86.0,
+    "qrs_ecgdeli": 136.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 16497,
+    "file": "records500/16000/16497_hr",
+    "hr": 104.0,
+    "qrs": 150.0,
+    "hr_glasgow": 104.0,
+    "qrs_glasgow": 120.0,
+    "qrs_ecgdeli": 201.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 16844,
+    "file": "records500/16000/16844_hr",
+    "hr": 80.0,
+    "qrs": 96.0,
+    "hr_glasgow": 80.0,
+    "qrs_glasgow": 94.0,
+    "qrs_ecgdeli": 170.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 16861,
+    "file": "records500/16000/16861_hr",
+    "hr": 79.0,
+    "qrs": 126.0,
+    "hr_glasgow": 78.0,
+    "qrs_glasgow": 130.0,
+    "qrs_ecgdeli": 182.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 16970,
+    "file": "records500/16000/16970_hr",
+    "hr": 137.0,
+    "qrs": 124.0,
+    "hr_glasgow": 136.0,
+    "qrs_glasgow": 118.0,
+    "qrs_ecgdeli": 172.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 17041,
+    "file": "records500/17000/17041_hr",
+    "hr": 74.0,
+    "qrs": 178.0,
+    "hr_glasgow": 74.0,
+    "qrs_glasgow": 174.0,
+    "qrs_ecgdeli": 222.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 17076,
+    "file": "records500/17000/17076_hr",
+    "hr": 117.0,
+    "qrs": 88.0,
+    "hr_glasgow": 117.0,
+    "qrs_glasgow": 86.0,
+    "qrs_ecgdeli": 142.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 17213,
+    "file": "records500/17000/17213_hr",
+    "hr": 55.0,
+    "qrs": 124.0,
+    "hr_glasgow": 54.0,
+    "qrs_glasgow": 120.0,
+    "qrs_ecgdeli": 156.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 17259,
+    "file": "records500/17000/17259_hr",
+    "hr": 56.0,
+    "qrs": 84.0,
+    "hr_glasgow": 56.0,
+    "qrs_glasgow": 90.0,
+    "qrs_ecgdeli": 156.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 17312,
+    "file": "records500/17000/17312_hr",
+    "hr": 102.0,
+    "qrs": 106.0,
+    "hr_glasgow": 102.0,
+    "qrs_glasgow": 102.0,
+    "qrs_ecgdeli": 194.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 17332,
+    "file": "records500/17000/17332_hr",
+    "hr": 92.0,
+    "qrs": 160.0,
+    "hr_glasgow": 92.0,
+    "qrs_glasgow": 162.0,
+    "qrs_ecgdeli": 212.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 17440,
+    "file": "records500/17000/17440_hr",
+    "hr": 84.0,
+    "qrs": 78.0,
+    "hr_glasgow": 84.0,
+    "qrs_glasgow": 84.0,
+    "qrs_ecgdeli": 138.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 17494,
+    "file": "records500/17000/17494_hr",
+    "hr": 76.0,
+    "qrs": 96.0,
+    "hr_glasgow": 75.0,
+    "qrs_glasgow": 104.0,
+    "qrs_ecgdeli": 170.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 17546,
+    "file": "records500/17000/17546_hr",
+    "hr": 56.0,
+    "qrs": 144.0,
+    "hr_glasgow": 55.0,
+    "qrs_glasgow": 140.0,
+    "qrs_ecgdeli": 210.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 17651,
+    "file": "records500/17000/17651_hr",
+    "hr": 52.0,
+    "qrs": 142.0,
+    "hr_glasgow": 52.0,
+    "qrs_glasgow": 146.0,
+    "qrs_ecgdeli": 130.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 18147,
+    "file": "records500/18000/18147_hr",
+    "hr": 45.0,
+    "qrs": 102.0,
+    "hr_glasgow": 45.0,
+    "qrs_glasgow": 108.0,
+    "qrs_ecgdeli": 172.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 18500,
+    "file": "records500/18000/18500_hr",
+    "hr": 102.0,
+    "qrs": 108.0,
+    "hr_glasgow": 105.0,
+    "qrs_glasgow": 108.0,
+    "qrs_ecgdeli": 158.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 18868,
+    "file": "records500/18000/18868_hr",
+    "hr": 57.0,
+    "qrs": 104.0,
+    "hr_glasgow": 56.0,
+    "qrs_glasgow": 106.0,
+    "qrs_ecgdeli": 156.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 18956,
+    "file": "records500/18000/18956_hr",
+    "hr": 83.0,
+    "qrs": 144.0,
+    "hr_glasgow": 83.0,
+    "qrs_glasgow": 148.0,
+    "qrs_ecgdeli": 190.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 19018,
+    "file": "records500/19000/19018_hr",
+    "hr": 100.0,
+    "qrs": 110.0,
+    "hr_glasgow": 100.0,
+    "qrs_glasgow": 102.0,
+    "qrs_ecgdeli": 176.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 19258,
+    "file": "records500/19000/19258_hr",
+    "hr": 129.0,
+    "qrs": 82.0,
+    "hr_glasgow": 129.0,
+    "qrs_glasgow": 90.0,
+    "qrs_ecgdeli": 152.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 19380,
+    "file": "records500/19000/19380_hr",
+    "hr": 67.0,
+    "qrs": 98.0,
+    "hr_glasgow": 67.0,
+    "qrs_glasgow": 98.0,
+    "qrs_ecgdeli": 180.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 19441,
+    "file": "records500/19000/19441_hr",
+    "hr": 56.0,
+    "qrs": 88.0,
+    "hr_glasgow": 56.0,
+    "qrs_glasgow": 92.0,
+    "qrs_ecgdeli": 166.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 19628,
+    "file": "records500/19000/19628_hr",
+    "hr": 105.0,
+    "qrs": 116.0,
+    "hr_glasgow": 105.0,
+    "qrs_glasgow": 120.0,
+    "qrs_ecgdeli": 189.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 20593,
+    "file": "records500/20000/20593_hr",
+    "hr": 86.0,
+    "qrs": 106.0,
+    "hr_glasgow": 85.0,
+    "qrs_glasgow": 110.0,
+    "qrs_ecgdeli": 194.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 20747,
+    "file": "records500/20000/20747_hr",
+    "hr": 85.0,
+    "qrs": 84.0,
+    "hr_glasgow": 84.0,
+    "qrs_glasgow": 96.0,
+    "qrs_ecgdeli": 154.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 20764,
+    "file": "records500/20000/20764_hr",
+    "hr": 53.0,
+    "qrs": 122.0,
+    "hr_glasgow": 53.0,
+    "qrs_glasgow": 128.0,
+    "qrs_ecgdeli": 164.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 20791,
+    "file": "records500/20000/20791_hr",
+    "hr": 59.0,
+    "qrs": 92.0,
+    "hr_glasgow": 59.0,
+    "qrs_glasgow": 100.0,
+    "qrs_ecgdeli": 187.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 20897,
+    "file": "records500/20000/20897_hr",
+    "hr": 48.0,
+    "qrs": 112.0,
+    "hr_glasgow": 47.0,
+    "qrs_glasgow": 112.0,
+    "qrs_ecgdeli": 172.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 21027,
+    "file": "records500/21000/21027_hr",
+    "hr": 75.0,
+    "qrs": 108.0,
+    "hr_glasgow": 74.0,
+    "qrs_glasgow": 104.0,
+    "qrs_ecgdeli": 166.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 21198,
+    "file": "records500/21000/21198_hr",
+    "hr": 58.0,
+    "qrs": 106.0,
+    "hr_glasgow": 58.0,
+    "qrs_glasgow": 130.0,
+    "qrs_ecgdeli": 162.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 21229,
+    "file": "records500/21000/21229_hr",
+    "hr": 101.0,
+    "qrs": 132.0,
+    "hr_glasgow": 101.0,
+    "qrs_glasgow": 132.0,
+    "qrs_ecgdeli": 190.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 21761,
+    "file": "records500/21000/21761_hr",
+    "hr": 111.0,
+    "qrs": 160.0,
+    "hr_glasgow": 111.0,
+    "qrs_glasgow": 134.0,
+    "qrs_ecgdeli": 223.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 21837,
+    "file": "records500/21000/21837_hr",
+    "hr": 59.0,
+    "qrs": 88.0,
+    "hr_glasgow": 59.0,
+    "qrs_glasgow": 86.0,
+    "qrs_ecgdeli": 141.0,
+    "cell": "<60|<100"
+   }
+  ],
+  "hold2": [
+   {
+    "id": 287,
+    "file": "records500/00000/00287_hr",
+    "hr": 87.0,
+    "qrs": 166.0,
+    "hr_glasgow": 86.0,
+    "qrs_glasgow": 160.0,
+    "qrs_ecgdeli": 158.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 512,
+    "file": "records500/00000/00512_hr",
+    "hr": 44.0,
+    "qrs": 138.0,
+    "hr_glasgow": 43.0,
+    "qrs_glasgow": 140.0,
+    "qrs_ecgdeli": 190.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 676,
+    "file": "records500/00000/00676_hr",
+    "hr": 67.0,
+    "qrs": 96.0,
+    "hr_glasgow": 66.0,
+    "qrs_glasgow": 94.0,
+    "qrs_ecgdeli": 158.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 680,
+    "file": "records500/00000/00680_hr",
+    "hr": 81.0,
+    "qrs": 116.0,
+    "hr_glasgow": 80.0,
+    "qrs_glasgow": 124.0,
+    "qrs_ecgdeli": 172.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 738,
+    "file": "records500/00000/00738_hr",
+    "hr": 128.0,
+    "qrs": 110.0,
+    "hr_glasgow": 127.0,
+    "qrs_glasgow": 110.0,
+    "qrs_ecgdeli": 188.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 911,
+    "file": "records500/00000/00911_hr",
+    "hr": 67.0,
+    "qrs": 94.0,
+    "hr_glasgow": 66.0,
+    "qrs_glasgow": 98.0,
+    "qrs_ecgdeli": 152.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 1390,
+    "file": "records500/01000/01390_hr",
+    "hr": 56.0,
+    "qrs": 114.0,
+    "hr_glasgow": 56.0,
+    "qrs_glasgow": 118.0,
+    "qrs_ecgdeli": 178.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 1525,
+    "file": "records500/01000/01525_hr",
+    "hr": 78.0,
+    "qrs": 128.0,
+    "hr_glasgow": 78.0,
+    "qrs_glasgow": 128.0,
+    "qrs_ecgdeli": 170.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 1581,
+    "file": "records500/01000/01581_hr",
+    "hr": 50.0,
+    "qrs": 84.0,
+    "hr_glasgow": 50.0,
+    "qrs_glasgow": 88.0,
+    "qrs_ecgdeli": 129.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 1800,
+    "file": "records500/01000/01800_hr",
+    "hr": 56.0,
+    "qrs": 152.0,
+    "hr_glasgow": 55.0,
+    "qrs_glasgow": 150.0,
+    "qrs_ecgdeli": 246.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 1906,
+    "file": "records500/01000/01906_hr",
+    "hr": 95.0,
+    "qrs": 130.0,
+    "hr_glasgow": 94.0,
+    "qrs_glasgow": 140.0,
+    "qrs_ecgdeli": 192.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 1970,
+    "file": "records500/01000/01970_hr",
+    "hr": 133.0,
+    "qrs": 148.0,
+    "hr_glasgow": 132.0,
+    "qrs_glasgow": 90.0,
+    "qrs_ecgdeli": 137.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 2092,
+    "file": "records500/02000/02092_hr",
+    "hr": 103.0,
+    "qrs": 80.0,
+    "hr_glasgow": 102.0,
+    "qrs_glasgow": 84.0,
+    "qrs_ecgdeli": 160.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 2226,
+    "file": "records500/02000/02226_hr",
+    "hr": 83.0,
+    "qrs": 108.0,
+    "hr_glasgow": 83.0,
+    "qrs_glasgow": 104.0,
+    "qrs_ecgdeli": 162.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 2257,
+    "file": "records500/02000/02257_hr",
+    "hr": 88.0,
+    "qrs": 88.0,
+    "hr_glasgow": 88.0,
+    "qrs_glasgow": 96.0,
+    "qrs_ecgdeli": 167.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 2390,
+    "file": "records500/02000/02390_hr",
+    "hr": 56.0,
+    "qrs": 108.0,
+    "hr_glasgow": 56.0,
+    "qrs_glasgow": 110.0,
+    "qrs_ecgdeli": 174.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 2487,
+    "file": "records500/02000/02487_hr",
+    "hr": 140.0,
+    "qrs": 102.0,
+    "hr_glasgow": 140.0,
+    "qrs_glasgow": 100.0,
+    "qrs_ecgdeli": 168.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 2564,
+    "file": "records500/02000/02564_hr",
+    "hr": 56.0,
+    "qrs": 96.0,
+    "hr_glasgow": 55.0,
+    "qrs_glasgow": 98.0,
+    "qrs_ecgdeli": 172.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 2746,
+    "file": "records500/02000/02746_hr",
+    "hr": 58.0,
+    "qrs": 146.0,
+    "hr_glasgow": 57.0,
+    "qrs_glasgow": 114.0,
+    "qrs_ecgdeli": 168.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 2861,
+    "file": "records500/02000/02861_hr",
+    "hr": 112.0,
+    "qrs": 100.0,
+    "hr_glasgow": 112.0,
+    "qrs_glasgow": 110.0,
+    "qrs_ecgdeli": 148.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 3085,
+    "file": "records500/03000/03085_hr",
+    "hr": 85.0,
+    "qrs": 110.0,
+    "hr_glasgow": 85.0,
+    "qrs_glasgow": 106.0,
+    "qrs_ecgdeli": 170.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 3101,
+    "file": "records500/03000/03101_hr",
+    "hr": 102.0,
+    "qrs": 124.0,
+    "hr_glasgow": 102.0,
+    "qrs_glasgow": 114.0,
+    "qrs_ecgdeli": 180.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 3123,
+    "file": "records500/03000/03123_hr",
+    "hr": 108.0,
+    "qrs": 100.0,
+    "hr_glasgow": 108.0,
+    "qrs_glasgow": 106.0,
+    "qrs_ecgdeli": 168.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 3688,
+    "file": "records500/03000/03688_hr",
+    "hr": 107.0,
+    "qrs": 94.0,
+    "hr_glasgow": 106.0,
+    "qrs_glasgow": 88.0,
+    "qrs_ecgdeli": 157.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 3897,
+    "file": "records500/03000/03897_hr",
+    "hr": 104.0,
+    "qrs": 96.0,
+    "hr_glasgow": 104.0,
+    "qrs_glasgow": 100.0,
+    "qrs_ecgdeli": 168.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 4423,
+    "file": "records500/04000/04423_hr",
+    "hr": 131.0,
+    "qrs": 82.0,
+    "hr_glasgow": 131.0,
+    "qrs_glasgow": 82.0,
+    "qrs_ecgdeli": 134.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 4457,
+    "file": "records500/04000/04457_hr",
+    "hr": 111.0,
+    "qrs": 72.0,
+    "hr_glasgow": 111.0,
+    "qrs_glasgow": 76.0,
+    "qrs_ecgdeli": 160.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 4744,
+    "file": "records500/04000/04744_hr",
+    "hr": 47.0,
+    "qrs": 94.0,
+    "hr_glasgow": 47.0,
+    "qrs_glasgow": 92.0,
+    "qrs_ecgdeli": 178.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 4863,
+    "file": "records500/04000/04863_hr",
+    "hr": 115.0,
+    "qrs": 92.0,
+    "hr_glasgow": 114.0,
+    "qrs_glasgow": 86.0,
+    "qrs_ecgdeli": 170.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 4872,
+    "file": "records500/04000/04872_hr",
+    "hr": 54.0,
+    "qrs": 138.0,
+    "hr_glasgow": 53.0,
+    "qrs_glasgow": 138.0,
+    "qrs_ecgdeli": 182.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 5038,
+    "file": "records500/05000/05038_hr",
+    "hr": 69.0,
+    "qrs": 100.0,
+    "hr_glasgow": 69.0,
+    "qrs_glasgow": 92.0,
+    "qrs_ecgdeli": 162.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 5324,
+    "file": "records500/05000/05324_hr",
+    "hr": 64.0,
+    "qrs": 98.0,
+    "hr_glasgow": 63.0,
+    "qrs_glasgow": 98.0,
+    "qrs_ecgdeli": 168.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 5419,
+    "file": "records500/05000/05419_hr",
+    "hr": 85.0,
+    "qrs": 122.0,
+    "hr_glasgow": 84.0,
+    "qrs_glasgow": 128.0,
+    "qrs_ecgdeli": 186.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 5521,
+    "file": "records500/05000/05521_hr",
+    "hr": 82.0,
+    "qrs": 92.0,
+    "hr_glasgow": 82.0,
+    "qrs_glasgow": 92.0,
+    "qrs_ecgdeli": 148.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 5730,
+    "file": "records500/05000/05730_hr",
+    "hr": 52.0,
+    "qrs": 104.0,
+    "hr_glasgow": 52.0,
+    "qrs_glasgow": 110.0,
+    "qrs_ecgdeli": 164.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 5937,
+    "file": "records500/05000/05937_hr",
+    "hr": 59.0,
+    "qrs": 106.0,
+    "hr_glasgow": 58.0,
+    "qrs_glasgow": 104.0,
+    "qrs_ecgdeli": 136.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 6329,
+    "file": "records500/06000/06329_hr",
+    "hr": 102.0,
+    "qrs": 114.0,
+    "hr_glasgow": 101.0,
+    "qrs_glasgow": 112.0,
+    "qrs_ecgdeli": 190.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 6389,
+    "file": "records500/06000/06389_hr",
+    "hr": 117.0,
+    "qrs": 88.0,
+    "hr_glasgow": 116.0,
+    "qrs_glasgow": 94.0,
+    "qrs_ecgdeli": 160.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 6520,
+    "file": "records500/06000/06520_hr",
+    "hr": 76.0,
+    "qrs": 110.0,
+    "hr_glasgow": 75.0,
+    "qrs_glasgow": 104.0,
+    "qrs_ecgdeli": 158.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 6940,
+    "file": "records500/06000/06940_hr",
+    "hr": 53.0,
+    "qrs": 90.0,
+    "hr_glasgow": 52.0,
+    "qrs_glasgow": 116.0,
+    "qrs_ecgdeli": 182.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 6986,
+    "file": "records500/06000/06986_hr",
+    "hr": 74.0,
+    "qrs": 102.0,
+    "hr_glasgow": 74.0,
+    "qrs_glasgow": 102.0,
+    "qrs_ecgdeli": 178.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 7228,
+    "file": "records500/07000/07228_hr",
+    "hr": 60.0,
+    "qrs": 128.0,
+    "hr_glasgow": 59.0,
+    "qrs_glasgow": 130.0,
+    "qrs_ecgdeli": 192.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 7270,
+    "file": "records500/07000/07270_hr",
+    "hr": 110.0,
+    "qrs": 108.0,
+    "hr_glasgow": 109.0,
+    "qrs_glasgow": 106.0,
+    "qrs_ecgdeli": 156.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 7306,
+    "file": "records500/07000/07306_hr",
+    "hr": 105.0,
+    "qrs": 72.0,
+    "hr_glasgow": 105.0,
+    "qrs_glasgow": 76.0,
+    "qrs_ecgdeli": 152.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 7960,
+    "file": "records500/07000/07960_hr",
+    "hr": 156.0,
+    "qrs": 130.0,
+    "hr_glasgow": 155.0,
+    "qrs_glasgow": 144.0,
+    "qrs_ecgdeli": 202.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 8073,
+    "file": "records500/08000/08073_hr",
+    "hr": 101.0,
+    "qrs": 112.0,
+    "hr_glasgow": 100.0,
+    "qrs_glasgow": 110.0,
+    "qrs_ecgdeli": 194.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 8278,
+    "file": "records500/08000/08278_hr",
+    "hr": 102.0,
+    "qrs": 132.0,
+    "hr_glasgow": 102.0,
+    "qrs_glasgow": 118.0,
+    "qrs_ecgdeli": 158.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 8386,
+    "file": "records500/08000/08386_hr",
+    "hr": 59.0,
+    "qrs": 88.0,
+    "hr_glasgow": 58.0,
+    "qrs_glasgow": 92.0,
+    "qrs_ecgdeli": 149.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 8499,
+    "file": "records500/08000/08499_hr",
+    "hr": 124.0,
+    "qrs": 122.0,
+    "hr_glasgow": 123.0,
+    "qrs_glasgow": 80.0,
+    "qrs_ecgdeli": 163.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 8682,
+    "file": "records500/08000/08682_hr",
+    "hr": 142.0,
+    "qrs": 78.0,
+    "hr_glasgow": 142.0,
+    "qrs_glasgow": 78.0,
+    "qrs_ecgdeli": 150.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 8801,
+    "file": "records500/08000/08801_hr",
+    "hr": 80.0,
+    "qrs": 100.0,
+    "hr_glasgow": 80.0,
+    "qrs_glasgow": 100.0,
+    "qrs_ecgdeli": 170.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 8824,
+    "file": "records500/08000/08824_hr",
+    "hr": 70.0,
+    "qrs": 134.0,
+    "hr_glasgow": 70.0,
+    "qrs_glasgow": 136.0,
+    "qrs_ecgdeli": 180.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 9109,
+    "file": "records500/09000/09109_hr",
+    "hr": 48.0,
+    "qrs": 104.0,
+    "hr_glasgow": 48.0,
+    "qrs_glasgow": 104.0,
+    "qrs_ecgdeli": 171.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 9562,
+    "file": "records500/09000/09562_hr",
+    "hr": 118.0,
+    "qrs": 128.0,
+    "hr_glasgow": 118.0,
+    "qrs_glasgow": 146.0,
+    "qrs_ecgdeli": 203.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 9738,
+    "file": "records500/09000/09738_hr",
+    "hr": 113.0,
+    "qrs": 80.0,
+    "hr_glasgow": 116.0,
+    "qrs_glasgow": 86.0,
+    "qrs_ecgdeli": 162.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 9813,
+    "file": "records500/09000/09813_hr",
+    "hr": 103.0,
+    "qrs": 160.0,
+    "hr_glasgow": 103.0,
+    "qrs_glasgow": 154.0,
+    "qrs_ecgdeli": 198.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 9816,
+    "file": "records500/09000/09816_hr",
+    "hr": 115.0,
+    "qrs": 110.0,
+    "hr_glasgow": 115.0,
+    "qrs_glasgow": 122.0,
+    "qrs_ecgdeli": 164.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 9839,
+    "file": "records500/09000/09839_hr",
+    "hr": 72.0,
+    "qrs": 86.0,
+    "hr_glasgow": 71.0,
+    "qrs_glasgow": 98.0,
+    "qrs_ecgdeli": 166.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 10073,
+    "file": "records500/10000/10073_hr",
+    "hr": 51.0,
+    "qrs": 104.0,
+    "hr_glasgow": 50.0,
+    "qrs_glasgow": 100.0,
+    "qrs_ecgdeli": 172.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 10271,
+    "file": "records500/10000/10271_hr",
+    "hr": 52.0,
+    "qrs": 104.0,
+    "hr_glasgow": 51.0,
+    "qrs_glasgow": 112.0,
+    "qrs_ecgdeli": 131.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 10540,
+    "file": "records500/10000/10540_hr",
+    "hr": 53.0,
+    "qrs": 120.0,
+    "hr_glasgow": 53.0,
+    "qrs_glasgow": 116.0,
+    "qrs_ecgdeli": 156.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 10550,
+    "file": "records500/10000/10550_hr",
+    "hr": 88.0,
+    "qrs": 112.0,
+    "hr_glasgow": 88.0,
+    "qrs_glasgow": 112.0,
+    "qrs_ecgdeli": 170.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 10575,
+    "file": "records500/10000/10575_hr",
+    "hr": 100.0,
+    "qrs": 94.0,
+    "hr_glasgow": 100.0,
+    "qrs_glasgow": 96.0,
+    "qrs_ecgdeli": 168.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 10856,
+    "file": "records500/10000/10856_hr",
+    "hr": 59.0,
+    "qrs": 70.0,
+    "hr_glasgow": 59.0,
+    "qrs_glasgow": 76.0,
+    "qrs_ecgdeli": 139.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 11003,
+    "file": "records500/11000/11003_hr",
+    "hr": 91.0,
+    "qrs": 120.0,
+    "hr_glasgow": 91.0,
+    "qrs_glasgow": 130.0,
+    "qrs_ecgdeli": 187.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 11086,
+    "file": "records500/11000/11086_hr",
+    "hr": 81.0,
+    "qrs": 92.0,
+    "hr_glasgow": 81.0,
+    "qrs_glasgow": 94.0,
+    "qrs_ecgdeli": 158.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 11292,
+    "file": "records500/11000/11292_hr",
+    "hr": 59.0,
+    "qrs": 114.0,
+    "hr_glasgow": 59.0,
+    "qrs_glasgow": 118.0,
+    "qrs_ecgdeli": 193.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 11430,
+    "file": "records500/11000/11430_hr",
+    "hr": 105.0,
+    "qrs": 134.0,
+    "hr_glasgow": 104.0,
+    "qrs_glasgow": 140.0,
+    "qrs_ecgdeli": 178.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 11542,
+    "file": "records500/11000/11542_hr",
+    "hr": 93.0,
+    "qrs": 122.0,
+    "hr_glasgow": 92.0,
+    "qrs_glasgow": 122.0,
+    "qrs_ecgdeli": 182.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 11608,
+    "file": "records500/11000/11608_hr",
+    "hr": 81.0,
+    "qrs": 144.0,
+    "hr_glasgow": 80.0,
+    "qrs_glasgow": 150.0,
+    "qrs_ecgdeli": 216.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 11727,
+    "file": "records500/11000/11727_hr",
+    "hr": 106.0,
+    "qrs": 80.0,
+    "hr_glasgow": 106.0,
+    "qrs_glasgow": 80.0,
+    "qrs_ecgdeli": 150.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 12094,
+    "file": "records500/12000/12094_hr",
+    "hr": 64.0,
+    "qrs": 106.0,
+    "hr_glasgow": 64.0,
+    "qrs_glasgow": 104.0,
+    "qrs_ecgdeli": 182.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 12195,
+    "file": "records500/12000/12195_hr",
+    "hr": 179.0,
+    "qrs": 90.0,
+    "hr_glasgow": 179.0,
+    "qrs_glasgow": 100.0,
+    "qrs_ecgdeli": 148.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 12893,
+    "file": "records500/12000/12893_hr",
+    "hr": 92.0,
+    "qrs": 144.0,
+    "hr_glasgow": 91.0,
+    "qrs_glasgow": 138.0,
+    "qrs_ecgdeli": 188.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 13083,
+    "file": "records500/13000/13083_hr",
+    "hr": 106.0,
+    "qrs": 126.0,
+    "hr_glasgow": 106.0,
+    "qrs_glasgow": 132.0,
+    "qrs_ecgdeli": 190.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 13312,
+    "file": "records500/13000/13312_hr",
+    "hr": 77.0,
+    "qrs": 88.0,
+    "hr_glasgow": 76.0,
+    "qrs_glasgow": 86.0,
+    "qrs_ecgdeli": 140.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 13538,
+    "file": "records500/13000/13538_hr",
+    "hr": 69.0,
+    "qrs": 76.0,
+    "hr_glasgow": 68.0,
+    "qrs_glasgow": 82.0,
+    "qrs_ecgdeli": 132.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 14033,
+    "file": "records500/14000/14033_hr",
+    "hr": 105.0,
+    "qrs": 102.0,
+    "hr_glasgow": 105.0,
+    "qrs_glasgow": 98.0,
+    "qrs_ecgdeli": 160.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 14173,
+    "file": "records500/14000/14173_hr",
+    "hr": 110.0,
+    "qrs": 124.0,
+    "hr_glasgow": 110.0,
+    "qrs_glasgow": 126.0,
+    "qrs_ecgdeli": 192.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 14273,
+    "file": "records500/14000/14273_hr",
+    "hr": 82.0,
+    "qrs": 104.0,
+    "hr_glasgow": 81.0,
+    "qrs_glasgow": 110.0,
+    "qrs_ecgdeli": 162.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 14371,
+    "file": "records500/14000/14371_hr",
+    "hr": 77.0,
+    "qrs": 130.0,
+    "hr_glasgow": 76.0,
+    "qrs_glasgow": 142.0,
+    "qrs_ecgdeli": 196.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 14475,
+    "file": "records500/14000/14475_hr",
+    "hr": 59.0,
+    "qrs": 152.0,
+    "hr_glasgow": 59.0,
+    "qrs_glasgow": 154.0,
+    "qrs_ecgdeli": 206.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 14774,
+    "file": "records500/14000/14774_hr",
+    "hr": 52.0,
+    "qrs": 98.0,
+    "hr_glasgow": 52.0,
+    "qrs_glasgow": 102.0,
+    "qrs_ecgdeli": 164.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 14933,
+    "file": "records500/14000/14933_hr",
+    "hr": 70.0,
+    "qrs": 100.0,
+    "hr_glasgow": 69.0,
+    "qrs_glasgow": 116.0,
+    "qrs_ecgdeli": 194.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 15607,
+    "file": "records500/15000/15607_hr",
+    "hr": 61.0,
+    "qrs": 146.0,
+    "hr_glasgow": 60.0,
+    "qrs_glasgow": 152.0,
+    "qrs_ecgdeli": 185.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 15901,
+    "file": "records500/15000/15901_hr",
+    "hr": 56.0,
+    "qrs": 86.0,
+    "hr_glasgow": 56.0,
+    "qrs_glasgow": 92.0,
+    "qrs_ecgdeli": 170.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 16761,
+    "file": "records500/16000/16761_hr",
+    "hr": 54.0,
+    "qrs": 118.0,
+    "hr_glasgow": 53.0,
+    "qrs_glasgow": 122.0,
+    "qrs_ecgdeli": 174.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 16887,
+    "file": "records500/16000/16887_hr",
+    "hr": 114.0,
+    "qrs": 106.0,
+    "hr_glasgow": 114.0,
+    "qrs_glasgow": 116.0,
+    "qrs_ecgdeli": 178.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 16920,
+    "file": "records500/16000/16920_hr",
+    "hr": 107.0,
+    "qrs": 156.0,
+    "hr_glasgow": 106.0,
+    "qrs_glasgow": 150.0,
+    "qrs_ecgdeli": 202.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 16959,
+    "file": "records500/16000/16959_hr",
+    "hr": 52.0,
+    "qrs": 160.0,
+    "hr_glasgow": 51.0,
+    "qrs_glasgow": 158.0,
+    "qrs_ecgdeli": 208.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 17289,
+    "file": "records500/17000/17289_hr",
+    "hr": 49.0,
+    "qrs": 82.0,
+    "hr_glasgow": 49.0,
+    "qrs_glasgow": 86.0,
+    "qrs_ecgdeli": 156.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 17310,
+    "file": "records500/17000/17310_hr",
+    "hr": 58.0,
+    "qrs": 160.0,
+    "hr_glasgow": 58.0,
+    "qrs_glasgow": 160.0,
+    "qrs_ecgdeli": 212.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 17383,
+    "file": "records500/17000/17383_hr",
+    "hr": 48.0,
+    "qrs": 120.0,
+    "hr_glasgow": 48.0,
+    "qrs_glasgow": 118.0,
+    "qrs_ecgdeli": 182.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 18629,
+    "file": "records500/18000/18629_hr",
+    "hr": 90.0,
+    "qrs": 86.0,
+    "hr_glasgow": 89.0,
+    "qrs_glasgow": 90.0,
+    "qrs_ecgdeli": 150.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 18665,
+    "file": "records500/18000/18665_hr",
+    "hr": 59.0,
+    "qrs": 160.0,
+    "hr_glasgow": 59.0,
+    "qrs_glasgow": 162.0,
+    "qrs_ecgdeli": 180.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 18700,
+    "file": "records500/18000/18700_hr",
+    "hr": 57.0,
+    "qrs": 156.0,
+    "hr_glasgow": 56.0,
+    "qrs_glasgow": 156.0,
+    "qrs_ecgdeli": 256.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 18765,
+    "file": "records500/18000/18765_hr",
+    "hr": 77.0,
+    "qrs": 86.0,
+    "hr_glasgow": 76.0,
+    "qrs_glasgow": 92.0,
+    "qrs_ecgdeli": 154.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 18838,
+    "file": "records500/18000/18838_hr",
+    "hr": 44.0,
+    "qrs": 106.0,
+    "hr_glasgow": 43.0,
+    "qrs_glasgow": 104.0,
+    "qrs_ecgdeli": 172.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 18841,
+    "file": "records500/18000/18841_hr",
+    "hr": 85.0,
+    "qrs": 160.0,
+    "hr_glasgow": 84.0,
+    "qrs_glasgow": 162.0,
+    "qrs_ecgdeli": 209.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 18938,
+    "file": "records500/18000/18938_hr",
+    "hr": 51.0,
+    "qrs": 96.0,
+    "hr_glasgow": 51.0,
+    "qrs_glasgow": 100.0,
+    "qrs_ecgdeli": 154.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 18957,
+    "file": "records500/18000/18957_hr",
+    "hr": 102.0,
+    "qrs": 100.0,
+    "hr_glasgow": 101.0,
+    "qrs_glasgow": 102.0,
+    "qrs_ecgdeli": 144.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 18979,
+    "file": "records500/18000/18979_hr",
+    "hr": 56.0,
+    "qrs": 84.0,
+    "hr_glasgow": 56.0,
+    "qrs_glasgow": 84.0,
+    "qrs_ecgdeli": 168.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 19496,
+    "file": "records500/19000/19496_hr",
+    "hr": 56.0,
+    "qrs": 130.0,
+    "hr_glasgow": 55.0,
+    "qrs_glasgow": 130.0,
+    "qrs_ecgdeli": 184.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 19519,
+    "file": "records500/19000/19519_hr",
+    "hr": 140.0,
+    "qrs": 154.0,
+    "hr_glasgow": 140.0,
+    "qrs_glasgow": 160.0,
+    "qrs_ecgdeli": 202.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 19768,
+    "file": "records500/19000/19768_hr",
+    "hr": 58.0,
+    "qrs": 142.0,
+    "hr_glasgow": 57.0,
+    "qrs_glasgow": 144.0,
+    "qrs_ecgdeli": 202.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 19799,
+    "file": "records500/19000/19799_hr",
+    "hr": 60.0,
+    "qrs": 106.0,
+    "hr_glasgow": 59.0,
+    "qrs_glasgow": 106.0,
+    "qrs_ecgdeli": 178.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 19842,
+    "file": "records500/19000/19842_hr",
+    "hr": 51.0,
+    "qrs": 106.0,
+    "hr_glasgow": 51.0,
+    "qrs_glasgow": 106.0,
+    "qrs_ecgdeli": 171.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 20024,
+    "file": "records500/20000/20024_hr",
+    "hr": 57.0,
+    "qrs": 102.0,
+    "hr_glasgow": 56.0,
+    "qrs_glasgow": 108.0,
+    "qrs_ecgdeli": 162.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 20052,
+    "file": "records500/20000/20052_hr",
+    "hr": 107.0,
+    "qrs": 100.0,
+    "hr_glasgow": 106.0,
+    "qrs_glasgow": 114.0,
+    "qrs_ecgdeli": 162.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 20222,
+    "file": "records500/20000/20222_hr",
+    "hr": 48.0,
+    "qrs": 98.0,
+    "hr_glasgow": 47.0,
+    "qrs_glasgow": 96.0,
+    "qrs_ecgdeli": 146.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 20247,
+    "file": "records500/20000/20247_hr",
+    "hr": 103.0,
+    "qrs": 88.0,
+    "hr_glasgow": 103.0,
+    "qrs_glasgow": 86.0,
+    "qrs_ecgdeli": 140.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 20399,
+    "file": "records500/20000/20399_hr",
+    "hr": 106.0,
+    "qrs": 154.0,
+    "hr_glasgow": 105.0,
+    "qrs_glasgow": 170.0,
+    "qrs_ecgdeli": 226.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 20423,
+    "file": "records500/20000/20423_hr",
+    "hr": 50.0,
+    "qrs": 106.0,
+    "hr_glasgow": 50.0,
+    "qrs_glasgow": 106.0,
+    "qrs_ecgdeli": 158.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 20424,
+    "file": "records500/20000/20424_hr",
+    "hr": 72.0,
+    "qrs": 102.0,
+    "hr_glasgow": 71.0,
+    "qrs_glasgow": 100.0,
+    "qrs_ecgdeli": 125.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 20481,
+    "file": "records500/20000/20481_hr",
+    "hr": 66.0,
+    "qrs": 102.0,
+    "hr_glasgow": 65.0,
+    "qrs_glasgow": 94.0,
+    "qrs_ecgdeli": 140.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 20529,
+    "file": "records500/20000/20529_hr",
+    "hr": 83.0,
+    "qrs": 132.0,
+    "hr_glasgow": 82.0,
+    "qrs_glasgow": 136.0,
+    "qrs_ecgdeli": 191.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 20562,
+    "file": "records500/20000/20562_hr",
+    "hr": 58.0,
+    "qrs": 86.0,
+    "hr_glasgow": 58.0,
+    "qrs_glasgow": 90.0,
+    "qrs_ecgdeli": 166.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 20936,
+    "file": "records500/20000/20936_hr",
+    "hr": 104.0,
+    "qrs": 100.0,
+    "hr_glasgow": 104.0,
+    "qrs_glasgow": 100.0,
+    "qrs_ecgdeli": 166.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 21078,
+    "file": "records500/21000/21078_hr",
+    "hr": 62.0,
+    "qrs": 98.0,
+    "hr_glasgow": 61.0,
+    "qrs_glasgow": 98.0,
+    "qrs_ecgdeli": 147.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 21150,
+    "file": "records500/21000/21150_hr",
+    "hr": 143.0,
+    "qrs": 120.0,
+    "hr_glasgow": 142.0,
+    "qrs_glasgow": 128.0,
+    "qrs_ecgdeli": 184.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 21231,
+    "file": "records500/21000/21231_hr",
+    "hr": 57.0,
+    "qrs": 82.0,
+    "hr_glasgow": 57.0,
+    "qrs_glasgow": 78.0,
+    "qrs_ecgdeli": 146.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 21407,
+    "file": "records500/21000/21407_hr",
+    "hr": 67.0,
+    "qrs": 90.0,
+    "hr_glasgow": 66.0,
+    "qrs_glasgow": 90.0,
+    "qrs_ecgdeli": 158.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 21440,
+    "file": "records500/21000/21440_hr",
+    "hr": 55.0,
+    "qrs": 110.0,
+    "hr_glasgow": 55.0,
+    "qrs_glasgow": 98.0,
+    "qrs_ecgdeli": 160.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 21464,
+    "file": "records500/21000/21464_hr",
+    "hr": 53.0,
+    "qrs": 176.0,
+    "hr_glasgow": 53.0,
+    "qrs_glasgow": 182.0,
+    "qrs_ecgdeli": 232.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 21673,
+    "file": "records500/21000/21673_hr",
+    "hr": 143.0,
+    "qrs": 112.0,
+    "hr_glasgow": 143.0,
+    "qrs_glasgow": 114.0,
+    "qrs_ecgdeli": 182.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 21779,
+    "file": "records500/21000/21779_hr",
+    "hr": 107.0,
+    "qrs": 94.0,
+    "hr_glasgow": 107.0,
+    "qrs_glasgow": 96.0,
+    "qrs_ecgdeli": 161.0,
+    "cell": ">100|<100"
+   }
+  ],
+  "hold3": [
+   {
+    "id": 282,
+    "file": "records500/00000/00282_hr",
+    "hr": 82.0,
+    "qrs": 144.0,
+    "hr_glasgow": 82.0,
+    "qrs_glasgow": 148.0,
+    "qrs_ecgdeli": 210.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 637,
+    "file": "records500/00000/00637_hr",
+    "hr": 58.0,
+    "qrs": 134.0,
+    "hr_glasgow": 59.0,
+    "qrs_glasgow": 138.0,
+    "qrs_ecgdeli": 192.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 780,
+    "file": "records500/00000/00780_hr",
+    "hr": 90.0,
+    "qrs": 106.0,
+    "hr_glasgow": 89.0,
+    "qrs_glasgow": 106.0,
+    "qrs_ecgdeli": 170.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 983,
+    "file": "records500/00000/00983_hr",
+    "hr": 75.0,
+    "qrs": 76.0,
+    "hr_glasgow": 74.0,
+    "qrs_glasgow": 82.0,
+    "qrs_ecgdeli": 152.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 1006,
+    "file": "records500/01000/01006_hr",
+    "hr": 50.0,
+    "qrs": 118.0,
+    "hr_glasgow": 50.0,
+    "qrs_glasgow": 120.0,
+    "qrs_ecgdeli": 188.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 1278,
+    "file": "records500/01000/01278_hr",
+    "hr": 102.0,
+    "qrs": 82.0,
+    "hr_glasgow": 102.0,
+    "qrs_glasgow": 78.0,
+    "qrs_ecgdeli": 154.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 1323,
+    "file": "records500/01000/01323_hr",
+    "hr": 71.0,
+    "qrs": 84.0,
+    "hr_glasgow": 70.0,
+    "qrs_glasgow": 90.0,
+    "qrs_ecgdeli": 144.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 1412,
+    "file": "records500/01000/01412_hr",
+    "hr": 104.0,
+    "qrs": 94.0,
+    "hr_glasgow": 103.0,
+    "qrs_glasgow": 96.0,
+    "qrs_ecgdeli": 156.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 1689,
+    "file": "records500/01000/01689_hr",
+    "hr": 103.0,
+    "qrs": 110.0,
+    "hr_glasgow": 102.0,
+    "qrs_glasgow": 102.0,
+    "qrs_ecgdeli": 202.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 1744,
+    "file": "records500/01000/01744_hr",
+    "hr": 79.0,
+    "qrs": 92.0,
+    "hr_glasgow": 79.0,
+    "qrs_glasgow": 102.0,
+    "qrs_ecgdeli": 178.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 1746,
+    "file": "records500/01000/01746_hr",
+    "hr": 54.0,
+    "qrs": 88.0,
+    "hr_glasgow": 54.0,
+    "qrs_glasgow": 88.0,
+    "qrs_ecgdeli": 150.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 2450,
+    "file": "records500/02000/02450_hr",
+    "hr": 84.0,
+    "qrs": 92.0,
+    "hr_glasgow": 83.0,
+    "qrs_glasgow": 96.0,
+    "qrs_ecgdeli": 164.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 2534,
+    "file": "records500/02000/02534_hr",
+    "hr": 36.0,
+    "qrs": 88.0,
+    "hr_glasgow": 36.0,
+    "qrs_glasgow": 90.0,
+    "qrs_ecgdeli": 149.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 2567,
+    "file": "records500/02000/02567_hr",
+    "hr": 108.0,
+    "qrs": 148.0,
+    "hr_glasgow": 107.0,
+    "qrs_glasgow": 154.0,
+    "qrs_ecgdeli": 206.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 2650,
+    "file": "records500/02000/02650_hr",
+    "hr": 81.0,
+    "qrs": 112.0,
+    "hr_glasgow": 81.0,
+    "qrs_glasgow": 120.0,
+    "qrs_ecgdeli": 166.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 2665,
+    "file": "records500/02000/02665_hr",
+    "hr": 55.0,
+    "qrs": 102.0,
+    "hr_glasgow": 54.0,
+    "qrs_glasgow": 100.0,
+    "qrs_ecgdeli": 174.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 2739,
+    "file": "records500/02000/02739_hr",
+    "hr": 147.0,
+    "qrs": 90.0,
+    "hr_glasgow": 147.0,
+    "qrs_glasgow": 100.0,
+    "qrs_ecgdeli": 164.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 2790,
+    "file": "records500/02000/02790_hr",
+    "hr": 58.0,
+    "qrs": 104.0,
+    "hr_glasgow": 58.0,
+    "qrs_glasgow": 106.0,
+    "qrs_ecgdeli": 154.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 3189,
+    "file": "records500/03000/03189_hr",
+    "hr": 64.0,
+    "qrs": 92.0,
+    "hr_glasgow": 64.0,
+    "qrs_glasgow": 92.0,
+    "qrs_ecgdeli": 162.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 3315,
+    "file": "records500/03000/03315_hr",
+    "hr": 69.0,
+    "qrs": 100.0,
+    "hr_glasgow": 68.0,
+    "qrs_glasgow": 98.0,
+    "qrs_ecgdeli": 164.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 3484,
+    "file": "records500/03000/03484_hr",
+    "hr": 54.0,
+    "qrs": 134.0,
+    "hr_glasgow": 53.0,
+    "qrs_glasgow": 138.0,
+    "qrs_ecgdeli": 202.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 3546,
+    "file": "records500/03000/03546_hr",
+    "hr": 62.0,
+    "qrs": 110.0,
+    "hr_glasgow": 61.0,
+    "qrs_glasgow": 108.0,
+    "qrs_ecgdeli": 166.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 3755,
+    "file": "records500/03000/03755_hr",
+    "hr": 61.0,
+    "qrs": 128.0,
+    "hr_glasgow": 61.0,
+    "qrs_glasgow": 118.0,
+    "qrs_ecgdeli": 167.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 3765,
+    "file": "records500/03000/03765_hr",
+    "hr": 73.0,
+    "qrs": 90.0,
+    "hr_glasgow": 73.0,
+    "qrs_glasgow": 92.0,
+    "qrs_ecgdeli": 156.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 4502,
+    "file": "records500/04000/04502_hr",
+    "hr": 135.0,
+    "qrs": 152.0,
+    "hr_glasgow": 134.0,
+    "qrs_glasgow": 160.0,
+    "qrs_ecgdeli": 218.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 4676,
+    "file": "records500/04000/04676_hr",
+    "hr": 50.0,
+    "qrs": 122.0,
+    "hr_glasgow": 50.0,
+    "qrs_glasgow": 124.0,
+    "qrs_ecgdeli": 193.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 4815,
+    "file": "records500/04000/04815_hr",
+    "hr": 84.0,
+    "qrs": 104.0,
+    "hr_glasgow": 84.0,
+    "qrs_glasgow": 102.0,
+    "qrs_ecgdeli": 191.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 5079,
+    "file": "records500/05000/05079_hr",
+    "hr": 118.0,
+    "qrs": 92.0,
+    "hr_glasgow": 118.0,
+    "qrs_glasgow": 100.0,
+    "qrs_ecgdeli": 166.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 5168,
+    "file": "records500/05000/05168_hr",
+    "hr": 117.0,
+    "qrs": 150.0,
+    "hr_glasgow": 117.0,
+    "qrs_glasgow": 186.0,
+    "qrs_ecgdeli": 214.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 5212,
+    "file": "records500/05000/05212_hr",
+    "hr": 81.0,
+    "qrs": 154.0,
+    "hr_glasgow": 80.0,
+    "qrs_glasgow": 154.0,
+    "qrs_ecgdeli": 198.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 5237,
+    "file": "records500/05000/05237_hr",
+    "hr": 111.0,
+    "qrs": 72.0,
+    "hr_glasgow": 111.0,
+    "qrs_glasgow": 84.0,
+    "qrs_ecgdeli": 155.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 5290,
+    "file": "records500/05000/05290_hr",
+    "hr": 53.0,
+    "qrs": 78.0,
+    "hr_glasgow": 53.0,
+    "qrs_glasgow": 76.0,
+    "qrs_ecgdeli": 142.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 5319,
+    "file": "records500/05000/05319_hr",
+    "hr": 58.0,
+    "qrs": 102.0,
+    "hr_glasgow": 57.0,
+    "qrs_glasgow": 98.0,
+    "qrs_ecgdeli": 176.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 5541,
+    "file": "records500/05000/05541_hr",
+    "hr": 59.0,
+    "qrs": 116.0,
+    "hr_glasgow": 59.0,
+    "qrs_glasgow": 108.0,
+    "qrs_ecgdeli": 198.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 5847,
+    "file": "records500/05000/05847_hr",
+    "hr": 75.0,
+    "qrs": 134.0,
+    "hr_glasgow": 75.0,
+    "qrs_glasgow": 138.0,
+    "qrs_ecgdeli": 156.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 5911,
+    "file": "records500/05000/05911_hr",
+    "hr": 105.0,
+    "qrs": 104.0,
+    "hr_glasgow": 105.0,
+    "qrs_glasgow": 100.0,
+    "qrs_ecgdeli": 158.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 6248,
+    "file": "records500/06000/06248_hr",
+    "hr": 105.0,
+    "qrs": 82.0,
+    "hr_glasgow": 105.0,
+    "qrs_glasgow": 78.0,
+    "qrs_ecgdeli": 134.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 6321,
+    "file": "records500/06000/06321_hr",
+    "hr": 59.0,
+    "qrs": 100.0,
+    "hr_glasgow": 59.0,
+    "qrs_glasgow": 100.0,
+    "qrs_ecgdeli": 154.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 6507,
+    "file": "records500/06000/06507_hr",
+    "hr": 64.0,
+    "qrs": 102.0,
+    "hr_glasgow": 63.0,
+    "qrs_glasgow": 100.0,
+    "qrs_ecgdeli": 174.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 6517,
+    "file": "records500/06000/06517_hr",
+    "hr": 110.0,
+    "qrs": 174.0,
+    "hr_glasgow": 109.0,
+    "qrs_glasgow": 168.0,
+    "qrs_ecgdeli": 220.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 7075,
+    "file": "records500/07000/07075_hr",
+    "hr": 144.0,
+    "qrs": 134.0,
+    "hr_glasgow": 143.0,
+    "qrs_glasgow": 138.0,
+    "qrs_ecgdeli": 182.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 7214,
+    "file": "records500/07000/07214_hr",
+    "hr": 54.0,
+    "qrs": 82.0,
+    "hr_glasgow": 53.0,
+    "qrs_glasgow": 88.0,
+    "qrs_ecgdeli": 174.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 7303,
+    "file": "records500/07000/07303_hr",
+    "hr": 105.0,
+    "qrs": 102.0,
+    "hr_glasgow": 105.0,
+    "qrs_glasgow": 108.0,
+    "qrs_ecgdeli": 176.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 7304,
+    "file": "records500/07000/07304_hr",
+    "hr": 151.0,
+    "qrs": 212.0,
+    "hr_glasgow": 151.0,
+    "qrs_glasgow": 208.0,
+    "qrs_ecgdeli": 222.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 7481,
+    "file": "records500/07000/07481_hr",
+    "hr": 53.0,
+    "qrs": 86.0,
+    "hr_glasgow": 53.0,
+    "qrs_glasgow": 82.0,
+    "qrs_ecgdeli": 162.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 7581,
+    "file": "records500/07000/07581_hr",
+    "hr": 64.0,
+    "qrs": 90.0,
+    "hr_glasgow": 64.0,
+    "qrs_glasgow": 88.0,
+    "qrs_ecgdeli": 168.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 7584,
+    "file": "records500/07000/07584_hr",
+    "hr": 67.0,
+    "qrs": 120.0,
+    "hr_glasgow": 66.0,
+    "qrs_glasgow": 118.0,
+    "qrs_ecgdeli": 178.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 8176,
+    "file": "records500/08000/08176_hr",
+    "hr": 71.0,
+    "qrs": 88.0,
+    "hr_glasgow": 71.0,
+    "qrs_glasgow": 84.0,
+    "qrs_ecgdeli": 134.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 8272,
+    "file": "records500/08000/08272_hr",
+    "hr": 105.0,
+    "qrs": 104.0,
+    "hr_glasgow": 104.0,
+    "qrs_glasgow": 108.0,
+    "qrs_ecgdeli": 160.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 8316,
+    "file": "records500/08000/08316_hr",
+    "hr": 81.0,
+    "qrs": 138.0,
+    "hr_glasgow": 86.0,
+    "qrs_glasgow": 136.0,
+    "qrs_ecgdeli": 212.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 8394,
+    "file": "records500/08000/08394_hr",
+    "hr": 74.0,
+    "qrs": 88.0,
+    "hr_glasgow": 73.0,
+    "qrs_glasgow": 86.0,
+    "qrs_ecgdeli": 154.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 8484,
+    "file": "records500/08000/08484_hr",
+    "hr": 57.0,
+    "qrs": 100.0,
+    "hr_glasgow": 56.0,
+    "qrs_glasgow": 90.0,
+    "qrs_ecgdeli": 172.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 8575,
+    "file": "records500/08000/08575_hr",
+    "hr": 105.0,
+    "qrs": 106.0,
+    "hr_glasgow": 104.0,
+    "qrs_glasgow": 104.0,
+    "qrs_ecgdeli": 158.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 8907,
+    "file": "records500/08000/08907_hr",
+    "hr": 31.0,
+    "qrs": 126.0,
+    "hr_glasgow": 30.0,
+    "qrs_glasgow": 136.0,
+    "qrs_ecgdeli": 168.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 8940,
+    "file": "records500/08000/08940_hr",
+    "hr": 66.0,
+    "qrs": 108.0,
+    "hr_glasgow": 65.0,
+    "qrs_glasgow": 110.0,
+    "qrs_ecgdeli": 196.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 9134,
+    "file": "records500/09000/09134_hr",
+    "hr": 82.0,
+    "qrs": 124.0,
+    "hr_glasgow": 81.0,
+    "qrs_glasgow": 126.0,
+    "qrs_ecgdeli": 180.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 9212,
+    "file": "records500/09000/09212_hr",
+    "hr": 117.0,
+    "qrs": 90.0,
+    "hr_glasgow": 116.0,
+    "qrs_glasgow": 94.0,
+    "qrs_ecgdeli": 144.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 9485,
+    "file": "records500/09000/09485_hr",
+    "hr": 58.0,
+    "qrs": 158.0,
+    "hr_glasgow": 57.0,
+    "qrs_glasgow": 158.0,
+    "qrs_ecgdeli": 244.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 9499,
+    "file": "records500/09000/09499_hr",
+    "hr": 57.0,
+    "qrs": 86.0,
+    "hr_glasgow": 57.0,
+    "qrs_glasgow": 90.0,
+    "qrs_ecgdeli": 153.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 9570,
+    "file": "records500/09000/09570_hr",
+    "hr": 67.0,
+    "qrs": 110.0,
+    "hr_glasgow": 67.0,
+    "qrs_glasgow": 118.0,
+    "qrs_ecgdeli": 154.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 9618,
+    "file": "records500/09000/09618_hr",
+    "hr": 110.0,
+    "qrs": 86.0,
+    "hr_glasgow": 109.0,
+    "qrs_glasgow": 88.0,
+    "qrs_ecgdeli": 153.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 9716,
+    "file": "records500/09000/09716_hr",
+    "hr": 97.0,
+    "qrs": 100.0,
+    "hr_glasgow": 96.0,
+    "qrs_glasgow": 102.0,
+    "qrs_ecgdeli": 156.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 9854,
+    "file": "records500/09000/09854_hr",
+    "hr": 80.0,
+    "qrs": 148.0,
+    "hr_glasgow": 80.0,
+    "qrs_glasgow": 154.0,
+    "qrs_ecgdeli": 228.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 10085,
+    "file": "records500/10000/10085_hr",
+    "hr": 91.0,
+    "qrs": 80.0,
+    "hr_glasgow": 90.0,
+    "qrs_glasgow": 78.0,
+    "qrs_ecgdeli": 136.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 10207,
+    "file": "records500/10000/10207_hr",
+    "hr": 106.0,
+    "qrs": 102.0,
+    "hr_glasgow": 105.0,
+    "qrs_glasgow": 102.0,
+    "qrs_ecgdeli": 170.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 10322,
+    "file": "records500/10000/10322_hr",
+    "hr": 58.0,
+    "qrs": 108.0,
+    "hr_glasgow": 57.0,
+    "qrs_glasgow": 122.0,
+    "qrs_ecgdeli": 157.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 10344,
+    "file": "records500/10000/10344_hr",
+    "hr": 110.0,
+    "qrs": 112.0,
+    "hr_glasgow": 109.0,
+    "qrs_glasgow": 110.0,
+    "qrs_ecgdeli": 180.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 10419,
+    "file": "records500/10000/10419_hr",
+    "hr": 93.0,
+    "qrs": 130.0,
+    "hr_glasgow": 93.0,
+    "qrs_glasgow": 120.0,
+    "qrs_ecgdeli": 182.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 10562,
+    "file": "records500/10000/10562_hr",
+    "hr": 65.0,
+    "qrs": 104.0,
+    "hr_glasgow": 65.0,
+    "qrs_glasgow": 102.0,
+    "qrs_ecgdeli": 164.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 10900,
+    "file": "records500/10000/10900_hr",
+    "hr": 141.0,
+    "qrs": 146.0,
+    "hr_glasgow": 141.0,
+    "qrs_glasgow": 142.0,
+    "qrs_ecgdeli": 200.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 11338,
+    "file": "records500/11000/11338_hr",
+    "hr": 53.0,
+    "qrs": 120.0,
+    "hr_glasgow": 53.0,
+    "qrs_glasgow": 118.0,
+    "qrs_ecgdeli": 174.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 11377,
+    "file": "records500/11000/11377_hr",
+    "hr": 68.0,
+    "qrs": 102.0,
+    "hr_glasgow": 67.0,
+    "qrs_glasgow": 108.0,
+    "qrs_ecgdeli": 150.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 11495,
+    "file": "records500/11000/11495_hr",
+    "hr": 103.0,
+    "qrs": 154.0,
+    "hr_glasgow": 102.0,
+    "qrs_glasgow": 158.0,
+    "qrs_ecgdeli": 236.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 11560,
+    "file": "records500/11000/11560_hr",
+    "hr": 100.0,
+    "qrs": 84.0,
+    "hr_glasgow": 99.0,
+    "qrs_glasgow": 94.0,
+    "qrs_ecgdeli": 162.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 11832,
+    "file": "records500/11000/11832_hr",
+    "hr": 55.0,
+    "qrs": 120.0,
+    "hr_glasgow": 55.0,
+    "qrs_glasgow": 126.0,
+    "qrs_ecgdeli": 180.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 11978,
+    "file": "records500/11000/11978_hr",
+    "hr": 58.0,
+    "qrs": 170.0,
+    "hr_glasgow": 58.0,
+    "qrs_glasgow": 172.0,
+    "qrs_ecgdeli": 205.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 12035,
+    "file": "records500/12000/12035_hr",
+    "hr": 70.0,
+    "qrs": 88.0,
+    "hr_glasgow": 69.0,
+    "qrs_glasgow": 84.0,
+    "qrs_ecgdeli": 156.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 12081,
+    "file": "records500/12000/12081_hr",
+    "hr": 113.0,
+    "qrs": 92.0,
+    "hr_glasgow": 113.0,
+    "qrs_glasgow": 88.0,
+    "qrs_ecgdeli": 156.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 12411,
+    "file": "records500/12000/12411_hr",
+    "hr": 102.0,
+    "qrs": 104.0,
+    "hr_glasgow": 101.0,
+    "qrs_glasgow": 106.0,
+    "qrs_ecgdeli": 169.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 12540,
+    "file": "records500/12000/12540_hr",
+    "hr": 114.0,
+    "qrs": 82.0,
+    "hr_glasgow": 114.0,
+    "qrs_glasgow": 84.0,
+    "qrs_ecgdeli": 150.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 13152,
+    "file": "records500/13000/13152_hr",
+    "hr": 51.0,
+    "qrs": 106.0,
+    "hr_glasgow": 51.0,
+    "qrs_glasgow": 106.0,
+    "qrs_ecgdeli": 204.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 13486,
+    "file": "records500/13000/13486_hr",
+    "hr": 108.0,
+    "qrs": 106.0,
+    "hr_glasgow": 108.0,
+    "qrs_glasgow": 102.0,
+    "qrs_ecgdeli": 155.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 13900,
+    "file": "records500/13000/13900_hr",
+    "hr": 57.0,
+    "qrs": 98.0,
+    "hr_glasgow": 56.0,
+    "qrs_glasgow": 96.0,
+    "qrs_ecgdeli": 153.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 13998,
+    "file": "records500/13000/13998_hr",
+    "hr": 54.0,
+    "qrs": 104.0,
+    "hr_glasgow": 54.0,
+    "qrs_glasgow": 106.0,
+    "qrs_ecgdeli": 162.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 14198,
+    "file": "records500/14000/14198_hr",
+    "hr": 103.0,
+    "qrs": 116.0,
+    "hr_glasgow": 102.0,
+    "qrs_glasgow": 120.0,
+    "qrs_ecgdeli": 184.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 14201,
+    "file": "records500/14000/14201_hr",
+    "hr": 101.0,
+    "qrs": 112.0,
+    "hr_glasgow": 101.0,
+    "qrs_glasgow": 112.0,
+    "qrs_ecgdeli": 180.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 14540,
+    "file": "records500/14000/14540_hr",
+    "hr": 107.0,
+    "qrs": 94.0,
+    "hr_glasgow": 106.0,
+    "qrs_glasgow": 98.0,
+    "qrs_ecgdeli": 156.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 14707,
+    "file": "records500/14000/14707_hr",
+    "hr": 69.0,
+    "qrs": 132.0,
+    "hr_glasgow": 69.0,
+    "qrs_glasgow": 132.0,
+    "qrs_ecgdeli": 206.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 14726,
+    "file": "records500/14000/14726_hr",
+    "hr": 72.0,
+    "qrs": 160.0,
+    "hr_glasgow": 71.0,
+    "qrs_glasgow": 158.0,
+    "qrs_ecgdeli": 234.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 15157,
+    "file": "records500/15000/15157_hr",
+    "hr": 93.0,
+    "qrs": 144.0,
+    "hr_glasgow": 93.0,
+    "qrs_glasgow": 146.0,
+    "qrs_ecgdeli": 213.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 15367,
+    "file": "records500/15000/15367_hr",
+    "hr": 51.0,
+    "qrs": 160.0,
+    "hr_glasgow": 51.0,
+    "qrs_glasgow": 154.0,
+    "qrs_ecgdeli": 223.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 15390,
+    "file": "records500/15000/15390_hr",
+    "hr": 56.0,
+    "qrs": 106.0,
+    "hr_glasgow": 55.0,
+    "qrs_glasgow": 106.0,
+    "qrs_ecgdeli": 160.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 15784,
+    "file": "records500/15000/15784_hr",
+    "hr": 51.0,
+    "qrs": 106.0,
+    "hr_glasgow": 51.0,
+    "qrs_glasgow": 108.0,
+    "qrs_ecgdeli": 164.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 16082,
+    "file": "records500/16000/16082_hr",
+    "hr": 113.0,
+    "qrs": 82.0,
+    "hr_glasgow": 113.0,
+    "qrs_glasgow": 78.0,
+    "qrs_ecgdeli": 140.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 16501,
+    "file": "records500/16000/16501_hr",
+    "hr": 118.0,
+    "qrs": 144.0,
+    "hr_glasgow": 119.0,
+    "qrs_glasgow": 124.0,
+    "qrs_ecgdeli": 210.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 16609,
+    "file": "records500/16000/16609_hr",
+    "hr": 68.0,
+    "qrs": 88.0,
+    "hr_glasgow": 68.0,
+    "qrs_glasgow": 104.0,
+    "qrs_ecgdeli": 174.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 16762,
+    "file": "records500/16000/16762_hr",
+    "hr": 128.0,
+    "qrs": 144.0,
+    "hr_glasgow": 127.0,
+    "qrs_glasgow": 154.0,
+    "qrs_ecgdeli": 220.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 17077,
+    "file": "records500/17000/17077_hr",
+    "hr": 103.0,
+    "qrs": 140.0,
+    "hr_glasgow": 102.0,
+    "qrs_glasgow": 136.0,
+    "qrs_ecgdeli": 208.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 17323,
+    "file": "records500/17000/17323_hr",
+    "hr": 55.0,
+    "qrs": 94.0,
+    "hr_glasgow": 55.0,
+    "qrs_glasgow": 84.0,
+    "qrs_ecgdeli": 180.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 17382,
+    "file": "records500/17000/17382_hr",
+    "hr": 50.0,
+    "qrs": 160.0,
+    "hr_glasgow": 50.0,
+    "qrs_glasgow": 170.0,
+    "qrs_ecgdeli": 254.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 17468,
+    "file": "records500/17000/17468_hr",
+    "hr": 56.0,
+    "qrs": 102.0,
+    "hr_glasgow": 56.0,
+    "qrs_glasgow": 100.0,
+    "qrs_ecgdeli": 158.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 17599,
+    "file": "records500/17000/17599_hr",
+    "hr": 62.0,
+    "qrs": 110.0,
+    "hr_glasgow": 62.0,
+    "qrs_glasgow": 110.0,
+    "qrs_ecgdeli": 176.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 17676,
+    "file": "records500/17000/17676_hr",
+    "hr": 58.0,
+    "qrs": 98.0,
+    "hr_glasgow": 58.0,
+    "qrs_glasgow": 98.0,
+    "qrs_ecgdeli": 158.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 17721,
+    "file": "records500/17000/17721_hr",
+    "hr": 51.0,
+    "qrs": 144.0,
+    "hr_glasgow": 50.0,
+    "qrs_glasgow": 144.0,
+    "qrs_ecgdeli": 204.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 17797,
+    "file": "records500/17000/17797_hr",
+    "hr": 56.0,
+    "qrs": 84.0,
+    "hr_glasgow": 56.0,
+    "qrs_glasgow": 90.0,
+    "qrs_ecgdeli": 124.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 17909,
+    "file": "records500/17000/17909_hr",
+    "hr": 58.0,
+    "qrs": 84.0,
+    "hr_glasgow": 58.0,
+    "qrs_glasgow": 90.0,
+    "qrs_ecgdeli": 132.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 18128,
+    "file": "records500/18000/18128_hr",
+    "hr": 53.0,
+    "qrs": 86.0,
+    "hr_glasgow": 53.0,
+    "qrs_glasgow": 84.0,
+    "qrs_ecgdeli": 140.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 18258,
+    "file": "records500/18000/18258_hr",
+    "hr": 59.0,
+    "qrs": 162.0,
+    "hr_glasgow": 59.0,
+    "qrs_glasgow": 164.0,
+    "qrs_ecgdeli": 244.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 18739,
+    "file": "records500/18000/18739_hr",
+    "hr": 91.0,
+    "qrs": 106.0,
+    "hr_glasgow": 90.0,
+    "qrs_glasgow": 116.0,
+    "qrs_ecgdeli": 172.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 18751,
+    "file": "records500/18000/18751_hr",
+    "hr": 50.0,
+    "qrs": 98.0,
+    "hr_glasgow": 49.0,
+    "qrs_glasgow": 92.0,
+    "qrs_ecgdeli": 162.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 18777,
+    "file": "records500/18000/18777_hr",
+    "hr": 111.0,
+    "qrs": 160.0,
+    "hr_glasgow": 109.0,
+    "qrs_glasgow": 158.0,
+    "qrs_ecgdeli": 218.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 19412,
+    "file": "records500/19000/19412_hr",
+    "hr": 73.0,
+    "qrs": 92.0,
+    "hr_glasgow": 73.0,
+    "qrs_glasgow": 94.0,
+    "qrs_ecgdeli": 178.0,
+    "cell": "60-100|<100"
+   },
+   {
+    "id": 19678,
+    "file": "records500/19000/19678_hr",
+    "hr": 104.0,
+    "qrs": 104.0,
+    "hr_glasgow": 103.0,
+    "qrs_glasgow": 102.0,
+    "qrs_ecgdeli": 192.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 20008,
+    "file": "records500/20000/20008_hr",
+    "hr": 125.0,
+    "qrs": 80.0,
+    "hr_glasgow": 124.0,
+    "qrs_glasgow": 104.0,
+    "qrs_ecgdeli": 174.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 20019,
+    "file": "records500/20000/20019_hr",
+    "hr": 108.0,
+    "qrs": 156.0,
+    "hr_glasgow": 108.0,
+    "qrs_glasgow": 152.0,
+    "qrs_ecgdeli": 219.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 20375,
+    "file": "records500/20000/20375_hr",
+    "hr": 49.0,
+    "qrs": 98.0,
+    "hr_glasgow": 48.0,
+    "qrs_glasgow": 100.0,
+    "qrs_ecgdeli": 179.0,
+    "cell": "<60|<100"
+   },
+   {
+    "id": 20410,
+    "file": "records500/20000/20410_hr",
+    "hr": 107.0,
+    "qrs": 110.0,
+    "hr_glasgow": 106.0,
+    "qrs_glasgow": 108.0,
+    "qrs_ecgdeli": 174.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 20545,
+    "file": "records500/20000/20545_hr",
+    "hr": 65.0,
+    "qrs": 146.0,
+    "hr_glasgow": 64.0,
+    "qrs_glasgow": 150.0,
+    "qrs_ecgdeli": 222.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 20552,
+    "file": "records500/20000/20552_hr",
+    "hr": 45.0,
+    "qrs": 106.0,
+    "hr_glasgow": 45.0,
+    "qrs_glasgow": 112.0,
+    "qrs_ecgdeli": 200.0,
+    "cell": "<60|100-119"
+   },
+   {
+    "id": 20592,
+    "file": "records500/20000/20592_hr",
+    "hr": 94.0,
+    "qrs": 102.0,
+    "hr_glasgow": 94.0,
+    "qrs_glasgow": 94.0,
+    "qrs_ecgdeli": 175.0,
+    "cell": "60-100|100-119"
+   },
+   {
+    "id": 21008,
+    "file": "records500/21000/21008_hr",
+    "hr": 101.0,
+    "qrs": 150.0,
+    "hr_glasgow": 99.0,
+    "qrs_glasgow": 152.0,
+    "qrs_ecgdeli": 222.0,
+    "cell": ">100|>=120"
+   },
+   {
+    "id": 21338,
+    "file": "records500/21000/21338_hr",
+    "hr": 104.0,
+    "qrs": 86.0,
+    "hr_glasgow": 103.0,
+    "qrs_glasgow": 106.0,
+    "qrs_ecgdeli": 156.0,
+    "cell": ">100|<100"
+   },
+   {
+    "id": 21457,
+    "file": "records500/21000/21457_hr",
+    "hr": 102.0,
+    "qrs": 106.0,
+    "hr_glasgow": 102.0,
+    "qrs_glasgow": 106.0,
+    "qrs_ecgdeli": 190.0,
+    "cell": ">100|100-119"
+   },
+   {
+    "id": 21476,
+    "file": "records500/21000/21476_hr",
+    "hr": 60.0,
+    "qrs": 136.0,
+    "hr_glasgow": 59.0,
+    "qrs_glasgow": 128.0,
+    "qrs_ecgdeli": 172.0,
+    "cell": "60-100|>=120"
+   },
+   {
+    "id": 21574,
+    "file": "records500/21000/21574_hr",
+    "hr": 58.0,
+    "qrs": 124.0,
+    "hr_glasgow": 58.0,
+    "qrs_glasgow": 130.0,
+    "qrs_ecgdeli": 184.0,
+    "cell": "<60|>=120"
+   },
+   {
+    "id": 21577,
+    "file": "records500/21000/21577_hr",
+    "hr": 49.0,
+    "qrs": 126.0,
+    "hr_glasgow": 49.0,
+    "qrs_glasgow": 138.0,
+    "qrs_ecgdeli": 215.0,
+    "cell": "<60|>=120"
+   }
+  ]
+ }
+}

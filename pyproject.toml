@@ -1,0 +1,7 @@
+[project]
+name = "ecgpaper"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["numpy", "scipy", "scikit-image", "opencv-python-headless", "reportlab", "pillow", "pytest"]
+[tool.pytest.ini_options]
+pythonpath = ["."]
