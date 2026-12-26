@@ -17,12 +17,12 @@ uv run python tools/my_photo.py 사진.jpg 7357
 
 ## 다시 계산하기
 
-방법과 지표는 결과를 보기 전에 [실험계획.md](실험계획.md)에 적었습니다.
+방법과 지표는 결과를 보기 전에 [실험계획.md](실험계획.md)와 [실험계획_v5.md](실험계획_v5.md)에 적었습니다.
 
 ```
-uv run python tools/fetch.py eval1
-uv run python tools/run_eval.py eval1 results/again.jsonl
-uv run python tools/summarize.py eval1 results/again.jsonl results/again_summary.json
+uv run python tools/fetch.py hold2
+uv run python tools/run_eval.py hold2 results/again.jsonl
+uv run python tools/summarize.py hold2 results/again.jsonl results/again_summary.json
 ```
 
 ## 이용 조건

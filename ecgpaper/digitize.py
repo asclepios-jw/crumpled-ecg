@@ -5,13 +5,14 @@
 쓰지 않는 정보: 사진을 만든 변환, 모서리 좌표, 배율, 원래 신호."""
 import cv2
 import numpy as np
-from scipy.ndimage import maximum_filter1d, median_filter, minimum_filter1d
+from scipy.ndimage import label, maximum_filter1d, median_filter, minimum_filter1d
 from skimage.restoration import unwrap_phase
 from . import paper as P
 
 Q = 10          # 펼친 그림의 해상도(px/mm)
 PAD = 27        # 격자 칸 바깥 여유(mm)
 NX, NY = int((P.GW + 2 * PAD) * Q), int((P.GH + 2 * PAD) * Q)
+SHARP = 2.5     # 번진 선을 조이는 세기(개발용 기록에서 고름)
 
 
 class Fail(Exception): pass
@@ -24,9 +25,16 @@ def lines(bgr, s, skip_ink=False):
     B = lambda a: cv2.resize(cv2.GaussianBlur(cv2.resize(a, None, fx=1 / n, fy=1 / n, interpolation=cv2.INTER_AREA), (0, 0), s / n), (a.shape[1], a.shape[0]), interpolation=cv2.INTER_LINEAR)
     g = np.log(cv2.GaussianBlur(bgr[..., 1], (0, 0), .6).astype(np.float32) + 6)
     if not skip_ink: return np.clip(B(g) - g, -.25, .25)
-    r = np.log(bgr[..., 2].astype(np.float32) + 6); m = max(3, int(s / 5)) | 1; dr = B(r) - r
-    w = 1 - cv2.dilate(((dr > .25) & (dr > .55 * (B(g) - g))).astype(np.float32), np.ones((m, m)))      # 격자선은 초록에서 훨씬 더 어둡다
-    return np.clip((B(g * w) + 1e-3 * B(g)) / (B(w) + 1e-3) - g, -.25, .25) * w
+    r = np.log(cv2.GaussianBlur(bgr[..., 2], (0, 0), .6).astype(np.float32) + 6); m = max(3, int(s / 5)) | 1
+    dg, dr = _paper(g, s) - g, _paper(r, s) - r
+    w = 1 - cv2.dilate(((dr > .25) & (dr > .55 * dg)).astype(np.float32), np.ones((m, m)))      # 격자선은 초록에서 훨씬 더 어둡다
+    dg = np.clip(dg, 0, .3); return (dg - B(dg * w) / (B(w) + 1e-3)) * w
+
+
+def _paper(a, s):
+    """선을 지운 종이의 밝기. 닫힘 연산은 가는 선만 메우고 그림자의 경계는 제자리에 남긴다."""
+    n = int(s * .8) | 1; k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
+    return cv2.GaussianBlur(cv2.morphologyEx(cv2.GaussianBlur(a, (0, 0), 1), cv2.MORPH_CLOSE, k), (0, 0), s / 6)
 
 
 def _quad(m):
@@ -101,6 +109,28 @@ def find_grid(img):
     return best[1] / k
 
 
+def refine(img, q, times=3):
+    """펴 놓고 보면 격자가 어디서 끝나는지 더 잘 보인다. 5 mm 물결이 가로세로 모두 있는 칸을 찾아 네 변을 다시 맞추고 되풀이한다."""
+    pad, k = 40, 4; k0 = np.sqrt(cv2.contourArea(q.astype(np.float32)) / P.GW / P.GH); l = lines(img, 3 * k0, True)
+    X, Y = np.meshgrid((np.arange(int((P.GW + 2 * pad) * k), dtype=np.float32) + .5) / k - pad, (np.arange(int((P.GH + 2 * pad) * k), dtype=np.float32) + .5) / k - pad)
+    f = lambda a: cv2.GaussianBlur(cv2.resize(a, None, fx=1 / k, fy=1 / k, interpolation=cv2.INTER_AREA), (0, 0), 3.5)
+    for _ in range(times):
+        H = _homo(q); p = _sample(l, cv2.perspectiveTransform(cv2.merge([X, Y]), H)); w = [np.hypot(f(p * np.cos(t * (2 * np.pi / 5))), f(p * np.sin(t * (2 * np.pi / 5)))) for t in (X, Y)]
+        e = np.minimum(*w); mid = np.median(e[pad + 20:-pad - 20, pad + 20:-pad - 20]); e = cv2.GaussianBlur(np.minimum(e, mid), (0, 0), 2.5); m = (e > .45 * mid).astype(np.uint8)
+        n, lab, st, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((15, 15), np.uint8)))
+        if n < 2: return q
+        m = lab == 1 + int(np.argmax(st[1:, 4])); side = []
+        for ax, last in ((0, 0), (1, 1), (0, 1), (1, 0)):       # 위, 오른쪽, 아래, 왼쪽
+            a = m if ax == 0 else m.T; i = np.flatnonzero(a.sum(0) > 40); i = i[(i > i.min() + 15) & (i < i.max() - 15)] if len(i) else i
+            if len(i) < 60: return q
+            y = (a.shape[0] - np.argmax(a[::-1][:, i], 0)) if last else np.argmax(a[:, i], 0)
+            pt = np.column_stack([i + .5, y] if ax == 0 else [y, i + .5]).astype(np.float32); vx, vy, x0, y0 = cv2.fitLine(pt, cv2.DIST_L1, 0, .01, .01).ravel(); side.append((-vy, vx, vy * x0 - vx * y0))
+        c = np.array([np.cross(side[i - 1], side[i]) for i in range(4)]); c = c[:, :2] / c[:, 2:] - pad
+        if np.abs(c - [(0, 0), (P.GW, 0), (P.GW, P.GH), (0, P.GH)]).max() > 40: return q
+        q = cv2.perspectiveTransform(c[None].astype(np.float32), H)[0].astype(float)
+    return q
+
+
 def _demod(p, period, sigma, axis):
     """격자 간격의 물결과 곱해 어긋난 양(mm)을 1 mm 눈금으로 뽑는다. 돌려주는 것: (어긋남, 믿을 만한 정도)."""
     n = p.shape[axis]; t = ((np.arange(n, dtype=np.float32) + .5) * (NX / Q / p.shape[1]) - PAD) * (2 * np.pi / period)
@@ -170,10 +200,11 @@ def _border(p, Q):
 
 def ink_map(img, M):
     """붉은 채널에서는 붉은 격자가 거의 사라진다. 둘레의 종이 밝기로 나눠 그림자를 없앤다."""
-    r = _sample(img[..., 2], M).astype(np.float32)
+    r = img[..., 2].astype(np.float32); r = np.clip(r + SHARP * (r - cv2.GaussianBlur(r, (0, 0), 1.5)), 0, 255)       # 번진 선을 조이고 나서 편다
+    r = _sample(r, M)
     s = cv2.resize(r, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA)
-    bg = cv2.dilate(cv2.GaussianBlur(s, (0, 0), 1), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
-    bg = cv2.resize(cv2.GaussianBlur(bg, (0, 0), 4), (r.shape[1], r.shape[0]), interpolation=cv2.INTER_LINEAR)
+    bg = cv2.morphologyEx(cv2.GaussianBlur(s, (0, 0), 1), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+    bg = cv2.resize(cv2.GaussianBlur(bg, (0, 0), 2), (r.shape[1], r.shape[0]), interpolation=cv2.INTER_LINEAR)
     return np.clip(1 - r / np.maximum(bg, 8), 0, 1)
 
 
@@ -208,14 +239,14 @@ def track(ink, row, x0, x1, th):
 
 def to_curve(top, bot):
     """검은 구간의 위아래 끝에서 펜이 지나간 높이를 되찾는다.
-    위 끝은 신호를 펜 굵기만큼 부풀린 것, 아래 끝은 깎은 것이므로 거꾸로 되돌린다."""
+    위 끝은 신호를 펜 굵기만큼 부풀린 것, 아래 끝은 깎은 것이므로 거꾸로 되돌린다. 펜보다 가는 봉우리는 되돌릴 때 납작해지므로 꼭대기를 따로 살린다."""
     ok = np.isfinite(top)
     if ok.mean() < .5: return np.full(len(top), np.nan)
     i = np.arange(len(top)); t, b = np.interp(i, i[ok], top[ok]), np.interp(i, i[ok], bot[ok])
-    pen = np.percentile((b - t)[ok], 20); w = max(3, int(round(pen)) | 1)
-    up, lo = -(t + pen / 2), -(b - pen / 2); lo = np.minimum(lo, up)
-    C, O = _ero(up, w), _dil(lo, w)
-    C, O = np.maximum(C, lo), np.minimum(O, up)
+    pen = np.percentile((b - t)[ok], 20); up, lo = -(t + pen / 2), -(b - pen / 2); lo = np.minimum(lo, up)
+    K = 4; j = np.arange((len(i) - 1) * K + 1) / K; U, L = np.interp(j, i, up), np.interp(j, i, lo)       # 4배 촘촘하게
+    w = max(1, int(round(pen * .85 * K)) | 1)                                                           # .85: 개발용 기록에서 고름
+    C, O = np.maximum(_ero(U, w), L), np.minimum(_dil(L, w), U); C, O = _tips(C, U, w)[::K], -_tips(-O, -L, w)[::K]
     med = median_filter((up + lo) / 2, 41, mode='nearest')
     y = np.where(C - med > med - O, C, O)
     y = np.where(np.abs(C - O) < 1.5, (C + O) / 2, y)
@@ -227,13 +258,23 @@ def to_curve(top, bot):
     return -y
 
 
+def _tips(C, U, w):
+    """펜보다 가는 봉우리의 꼭대기에 좁은 세모를 얹는다(폭은 펜의 0.6배)."""
+    C = C.copy(); lab, n = label(U - C > 2); h = int(w * .3) + 1
+    for k in range(1, n + 1):
+        j = np.flatnonzero(lab == k); m = U[j].max(); flat = j[U[j] >= m - .5]; a = int(round(flat.mean())); l, r = max(a - h, 0), min(a + h, len(C) - 1)
+        if m - C[a] < 2 or len(flat) > 1.3 * w: continue
+        x = np.arange(l, r + 1); C[x] = np.maximum(C[x], np.minimum(U[x], np.interp(x, [l, a, r], [C[l], m, C[r]])))
+    return C
+
+
 def _ero(x, w): return minimum_filter1d(x, w, mode='nearest')
 def _dil(x, w): return maximum_filter1d(x, w, mode='nearest')
 
 
 def digitize(img, detail=False):
     """돌려주는 것: {유도: mV 배열(500 Hz, 못 읽은 곳 NaN)}. 격자를 못 찾으면 Fail."""
-    M = flatten(img, find_grid(img)); ink = ink_map(img, M)
+    M = flatten(img, refine(img, find_grid(img))); ink = ink_map(img, M)
     # 파형의 진하기는 사진마다 다르다: 줄 둘레에서 칸마다 가장 진한 값의 중앙값을 기준으로 삼는다
     peak = np.median([np.median(ink[int((r - 12 + PAD) * Q):int((r + 12 + PAD) * Q), int((P.X0 + PAD) * Q):int((P.X0 + 250 + PAD) * Q)].max(0)) for r in P.ROWS])
     if peak < .15: raise Fail('파형을 찾지 못함')

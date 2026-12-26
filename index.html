@@ -60,7 +60,7 @@ section{margin-top:clamp(40px,5vw,64px)}
 .key .h{border-color:var(--ink);border-top-style:dashed}
 .key .f{height:10px;border:0;background:#8d9c95;width:12px}
 .wide{overflow-x:auto;margin:14px 0}
-.wide table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:760px;width:100%}
+.wide table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}#table{min-width:760px}#cmp{max-width:760px}#cmp th:first-child{white-space:nowrap}#ch{margin-top:28px}
 .wide th,.wide td{padding:7px 10px 7px 0;text-align:right;border-top:1px solid var(--line);font-weight:400;white-space:nowrap}
 .wide th:first-child{text-align:left}
 .wide thead th{border:0;color:var(--soft);vertical-align:bottom;white-space:normal}
@@ -101,7 +101,8 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-deco
 <section id="all"><h2 id="ah"></h2><div id="atext"></div>
 <div class="key"><span><i></i>QRS 폭 오차 10 ms 이내</span><span><i class="h"></i>심박수 오차 5회/분 이내</span><span><i class="f"></i>QRS 폭을 재지 못함</span></div>
 <div id="charts"></div>
-<details><summary>숫자로 보기</summary><div class="wide"><table id="table"></table></div><p id="tnote"></p></details>
+<h3 id="ch">되살리는 방법을 고치기 전과 뒤</h3><p id="ctext"></p><div class="wide"><table id="cmp"></table></div>
+<details><summary>모든 사진의 숫자</summary><div class="wide"><table id="table"></table></div><p id="tnote"></p></details>
 </section>
 
 <section class="two"><div><h2>재는 방법 자체도 틀립니다</h2><div id="mtext"></div></div>
