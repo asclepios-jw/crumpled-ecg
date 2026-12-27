@@ -20,15 +20,16 @@ def fill(x):
     return np.interp(np.arange(len(x)), np.flatnonzero(ok), x[ok])
 
 
-def rpeaks(L):
+def rpeaks(L, partial=False):
     """같은 시각의 네 유도(리듬 II와 그 칸의 셋)에서 가파른 정도를 모아 박동을 찾는다."""
-    e = np.zeros(5000); bp = butter(2, (8, 25), 'band', fs=FS, output='sos')
+    e, w = np.zeros(5000), np.zeros(5000); bp = butter(2, (8, 25), 'band', fs=FS, output='sos')
     for s in P.segments():
         x = L.get(s[0])
         if x is None: continue
         d = np.abs(np.gradient(sosfiltfilt(bp, x))); a = round(s[2] * FS)
         q = np.percentile(d, 98)
-        if q > 0: e[a:a + len(d)] += np.minimum(d / q, 1.5) * (2 if s[0] == 'R' else 1)
+        if q > 0: k = 2 if s[0] == 'R' else 1; e[a:a + len(d)] += np.minimum(d / q, 1.5) * k; w[a:a + len(d)] += k
+    if partial: e = e * 5 / np.maximum(w, 1)            # 재지 않은 유도가 있으면 칸마다 더한 수가 달라 박동을 놓친다. 수를 맞춘다
     e = uniform_filter1d(e, round(.09 * FS))
     top = np.median([e[i:i + 750].max() for i in range(0, 5000, 750) if i + 750 <= 5000])
     if not top > 0: return np.array([], int)
@@ -36,17 +37,17 @@ def rpeaks(L):
     return p
 
 
-def measure(L, par=PAR, detail=False):
-    """L: 유도 이름 -> mV 배열(NaN 가능). 돌려주는 것: hr, qrs(못 재면 None), why(못 잰 까닭)."""
+def measure(L, par=PAR, detail=False, total=13):
+    """L: 유도 이름 -> mV 배열(NaN 가능). total: 종이에 찍힌 토막의 수(재지 않은 유도가 있으면 13보다 적다). 돌려주는 것: hr, qrs(못 재면 None), why(못 잰 까닭)."""
     L = {k: fill(v) for k, v in L.items()}
     if L.get('R') is None: return dict(hr=None, qrs=None, why='리듬 유도를 읽지 못함')
     L = {k: v for k, v in L.items() if v is not None}
-    pk = rpeaks(L)
+    pk = rpeaks(L, total < 13)
     if len(pk) < 4: return dict(hr=None, qrs=None, why='박동을 4개 넘게 찾지 못함')
     hr = 60 * FS * (len(pk) - 1) / (pk[-1] - pk[0])
     if not 25 <= hr <= 250: return dict(hr=None, qrs=None, why='심박수가 25~250 밖')
     out = dict(hr=float(hr), qrs=None, why='')
-    if len(L) < 11: return out | dict(why='읽은 유도가 모자람')
+    if len(L) < round(11 / 13 * total): return out | dict(why='읽은 유도가 모자람')
     # 리듬 II로 박동을 서로 맞추고 가장 흔한 모양만 남긴다
     sos = butter(2, par['lp'], 'low', fs=FS, output='sos'); F = {k: sosfiltfilt(sos, v) for k, v in L.items()}
     h = round(.2 * FS); r = F['R']; pk = [p for p in pk if h + 25 <= p < 5000 - h - 25]
@@ -66,7 +67,7 @@ def measure(L, par=PAR, detail=False):
         a = round(s[2] * FS); x = F[s[0]]; d = np.gradient(gaussian_filter1d(x, par['sm'] * FS)) * FS
         b = [d[p - a - h:p - a + h] for p in good if p - a - h >= 0 and p - a + h <= len(x)]
         if b: V.append(np.median(b, 0) if len(b) > 2 else np.mean(b, 0)); used += 1
-    if used < 8: return out | dict(why='박동이 들어 있는 유도가 모자람')
+    if used < round(8 / 13 * total): return out | dict(why='박동이 들어 있는 유도가 모자람')
     v = np.sqrt((np.array(V) ** 2).mean(0))
     c = int(np.argmax(np.where(np.abs(np.arange(2 * h) - h) < round(.09 * FS), v, 0)))
     n0 = np.percentile(v, 20); pkv = np.percentile(v[max(0, c - 40):c + 40], 90) if c >= 40 else v[c]

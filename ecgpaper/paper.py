@@ -47,12 +47,12 @@ def render(sig, label='', ppm=10, copy=0):
     for y in ROWS:
         line([(4, y), (6.5, y), (6.5, y - 10), (11.5, y - 10), (11.5, y), (14, y)], INK, PEN)
     for s in segments():
-        line(trace(sig, s), INK, PEN)
+        if np.isfinite(trace(sig, s)).all(): line(trace(sig, s), INK, PEN)      # 재지 않은 유도(NaN)는 이름만 있고 비어 있다
         text('II' if s[0] == 'R' else s[0], X0 + s[2] * SPEED + 1.5, ROWS[s[1]] - 15, 3)
     text(label, 0, -5, 3)
     text('25 mm/s   10 mm/mV', 205, -5, 3)
     if copy:
-        g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).astype(np.float32); r = np.random.default_rng(int(abs(sig).sum() * 1000) % 2 ** 32)
+        g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).astype(np.float32); r = np.random.default_rng(int(np.nansum(abs(sig)) * 1000) % 2 ** 32)
         n = cv2.GaussianBlur(r.normal(0, 1, g.shape).astype(np.float32), (0, 0), 1.2); g = g + 14 * n / n.std() * (g < 245)      # 선이 거칠어진다
         g = 255 / (1 + np.exp(-(g - (128, 168)[copy - 1]) / 26)); g = np.where(r.random(g.shape) < 2e-5, 40, g).astype(np.float32)                     # 대비가 세지고 잡티가 남는다
         img = cv2.cvtColor(np.clip(cv2.GaussianBlur(g, (0, 0), .8), 0, 250).astype(np.uint8), cv2.COLOR_GRAY2BGR)

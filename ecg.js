@@ -215,20 +215,24 @@ var ecgpaper = () => {
     for (let i = 0; i < n; i++) if (!isFinite(top[i])) { let j = i; while (j < n && !isFinite(top[j])) j++; if (j - i > 4) y.fill(NaN, i, j); i = j; } return y;
   }
 
-  // im: {data: RGBA, width, height}. 돌려주는 것: {leads, px, quad}
+  // im: {data: RGBA, width, height}. 돌려주는 것: {leads, px, quad, blank: 빈칸으로 본 유도}
   async function digitize(im, step = async () => {}) {
     const n = im.width * im.height, r = img(im.width, im.height), g = img(im.width, im.height); for (let i = 0; i < n; i++) { r.d[i] = im.data[4 * i]; g.d[i] = im.data[4 * i + 1]; } const ch = { r, g };
     await step('격자를 찾는 중'); let q = findGrid(ch); await step('네 변을 맞추는 중'); const pk = gridLines(ch, 3 * Math.sqrt(area(q) / GW / GH)); q = refine(ch, q, pk); await step('구김을 펴는 중'); let { point, full } = flatten(ch, q, pk); await step('파형을 나누는 중'); let ink = inkMap(ch, full);
     if (upside(ink)) { ink = flip(ink); const p = point; point = (x, y) => p(GW - x, GH - y); }
-    const v = (x, y) => ink.d[Math.floor((y + PAD) * Q) * ink.w + Math.floor((x + PAD) * Q)], peak = pct(ROWS.map(y => { const o = []; for (let x = X0; x < X0 + 250 - 1e-6; x += 1 / Q) { let m = 0; for (let t = -12; t < 12; t += 1 / Q) m = Math.max(m, v(x + .01, y + t + .01)); o.push(m); } return pct(o, 50); }), 50); if (peak < .15) throw new Fail('파형을 찾지 못함');
+    const v = (x, y) => ink.d[Math.floor((y + PAD) * Q) * ink.w + Math.floor((x + PAD) * Q)]; let peak = pct(ROWS.map(y => { const o = []; for (let x = X0; x < X0 + 250 - 1e-6; x += 1 / Q) { let m = 0; for (let t = -12; t < 12; t += 1 / Q) m = Math.max(m, v(x + .01, y + t + .01)); o.push(m); } return pct(o, 50); }), 50);
+    // 재지 않은 유도가 빈칸으로 있으면 격자의 진하기가 섞인다. 리듬 유도의 .6배보다 옅은 토막은 빈칸으로 보고 뺀다
+    const dark = SEG.map(([, row, a, b]) => { const o = [], y0 = Math.round((ROWS[row] - 12 + PAD) * Q), x1 = Math.round((X0 + b * 25 + PAD) * Q); for (let x = Math.round((X0 + a * 25 + PAD) * Q); x < x1; x++) { let m = 0; for (let y = y0; y < y0 + 24 * Q; y++) m = Math.max(m, ink.d[y * ink.w + x]); o.push(m); } return pct(o, 50); }), rd = dark[SEG.findIndex(s => s[0] === 'R')], blank = SEG.filter((_, i) => dark[i] < .6 * rd).map(s => s[0]);
+    if (blank.length) peak = pct(dark.filter(d => d >= .6 * rd), 50); if (peak < .15) throw new Fail('파형을 찾지 못함');
     const gr = []; for (let y = 5; y < 180; y += 5) if (Math.min(...ROWS.map(r => Math.abs(r - y))) > 12) for (let x = 22.5; x < 264; x += 5) gr.push(Math.max(v(x, y - .05), v(x, y + .05), v(x, y + .15))); const grid = pct(gr, 50), th = Math.max(.45 * peak, grid + .2 * (peak - grid));
     await step('유도마다 선을 따라가는 중'); const leads = {}, px = {};
     for (const [name, row, a, b] of SEG) {
-      const x0 = X0 + a * 25, x1 = X0 + b * 25, c = toCurve(...track(ink, ROWS[row], x0, x1, th)), m = c.length, gy = c.map(v => (v + .5) / Q - PAD), out = new Float64Array(Math.round((b - a) * FS));
+      const x0 = X0 + a * 25, x1 = X0 + b * 25, t = toCurve(...track(ink, ROWS[row], x0, x1, th)), c = blank.includes(name) ? t.fill(NaN) : t, m = c.length, gy = c.map(v => (v + .5) / Q - PAD), out = new Float64Array(Math.round((b - a) * FS));
       for (let i = 0; i < out.length; i++) { const u = clamp(i / FS * 25 * Q - .5, 0, m - 1), j = Math.min(u | 0, m - 2), w = u - j; out[i] = (ROWS[row] - (w < 1e-9 ? gy[j] : gy[j] * (1 - w) + gy[j + 1] * w)) / 10; }
       leads[name] = out; px[name] = Array.from(gy, (y, i) => isFinite(y) ? point(x0 + (i + .5) / Q, y) : null);
     }
-    return { leads, px, quad: q };
+    // 검게 나온 복사본은 격자도 진하다. 선이 하나도 잡히지 않고 리듬 유도보다 옅은 토막도 빈칸으로 본다
+    return { leads, px, quad: q, blank: SEG.filter(([k], i) => blank.includes(k) || dark[i] < .85 * rd && !leads[k].some(isFinite)).map(s => s[0]) };
   }
 
   // ---- 측정 (measure.py와 같다) ----
@@ -247,16 +251,16 @@ var ecgpaper = () => {
     const keep = p.map(() => true), ord = p.map((_, i) => i).sort((a, b) => e[p[a]] - e[p[b]]); for (let t = ord.length - 1; t >= 0; t--) { const i = ord[t]; if (!keep[i]) continue; for (let j = i - 1; j >= 0 && p[i] - p[j] < dist; j--) keep[j] = false; for (let j = i + 1; j < p.length && p[j] - p[i] < dist; j++) keep[j] = false; }
     return p.filter((_, i) => keep[i]).filter(i => { let a = e[i], b = e[i]; for (let j = i; j >= 0 && e[j] <= e[i]; j--) a = Math.min(a, e[j]); for (let j = i; j < n && e[j] <= e[i]; j++) b = Math.min(b, e[j]); return e[i] - Math.max(a, b) >= prom; });
   }
-  function measure(leads) {
+  function measure(leads, total = 13) {                        // total: 종이에 찍힌 토막의 수. 재지 않은 유도가 있으면 13보다 적다
     const L = {}; for (const [k] of SEG) { const v = leads[k]; let ok = 0; for (const x of v) ok += isFinite(x); if (ok >= .95 * v.length) L[k] = fillGaps(v); } const no = (why, hr = null) => ({ hr, qrs: null, why }); if (!L.R) return no('리듬 유도를 읽지 못함');
-    let e = new Float64Array(5000); for (const [k, , a] of SEG) if (L[k]) { const d = grad(filtfilt(BP, L[k])).map(Math.abs), q = pct64(d, 98), o = Math.round(a * FS); if (q > 0) d.forEach((v, i) => { e[o + i] += Math.min(v / q, 1.5) * (k === 'R' ? 2 : 1); }); }
+    let e = new Float64Array(5000); const w = new Float64Array(5000); for (const [k, , a] of SEG) if (L[k]) { const d = grad(filtfilt(BP, L[k])).map(Math.abs), q = pct64(d, 98), o = Math.round(a * FS); if (q > 0) d.forEach((v, i) => { const u = k === 'R' ? 2 : 1; e[o + i] += Math.min(v / q, 1.5) * u; w[o + i] += u; }); } if (total < 13) e = e.map((v, i) => v * 5 / Math.max(w[i], 1));
     { const c = new Float64Array(5000), m = 45; let s = 0; for (let j = -22; j <= 22; j++) s += e[refl(j, 5000)]; for (let i = 0; i < 5000; i++) { c[i] = s / m; s += e[refl(i + 23, 5000)] - e[refl(i - 22, 5000)]; } e = c; }
     const tops = []; for (let i = 0; i + 750 <= 5000; i += 750) tops.push(Math.max(...e.slice(i, i + 750))); const top = median(tops); let pk = top > 0 ? peaks(e, .45 * top, 120, .25 * top) : []; if (pk.length < 4) return no('박동을 4개 넘게 찾지 못함');
-    const hr = 60 * FS * (pk.length - 1) / (pk[pk.length - 1] - pk[0]); if (hr < 25 || hr > 250) return no('심박수가 25~250 밖'); if (Object.keys(L).length < 11) return no('읽은 유도가 모자람', hr);
+    const hr = 60 * FS * (pk.length - 1) / (pk[pk.length - 1] - pk[0]); if (hr < 25 || hr > 250) return no('심박수가 25~250 밖'); if (Object.keys(L).length < Math.round(11 / 13 * total)) return no('읽은 유도가 모자람', hr);
     const h = 100, F = {}; for (const k in L) F[k] = filtfilt(LP, L[k]); pk = pk.filter(p => h + 25 <= p && p < 5000 - h - 25); if (pk.length < 3) return no('평균 낼 박동이 모자람', hr);
     const T = grad(F.R), med = P => Float64Array.from({ length: 2 * h }, (_, i) => median(P.map(p => T[p - h + i]))); let ref = med(pk), good;
     for (let t = 0; t < 3; t++) { const rm = ref.reduce((s, v) => s + v, 0) / 200, z = ref.map(v => v - rm), zn = Math.hypot(...z), al = pk.map(p => { let b = [-9, 0]; for (let k = -25; k <= 25; k++) { let s = 0, m = 0, d = 0; for (let i = 0; i < 200; i++) m += T[p + k - h + i]; m /= 200; for (let i = 0; i < 200; i++) { const v = T[p + k - h + i] - m; s += v * z[i]; d += v * v; } const c = s / (Math.sqrt(d) * zn + 1e-12); if (c > b[0]) b = [c, p + k]; } return b; }), lim = Math.max(.5, median(al.map(a => a[0])) - .2); good = al.filter(a => a[0] >= lim).map(a => a[1]); if (good.length < 3) return no('같은 모양 박동이 모자람', hr); ref = med(good); }
-    const V = []; for (const [k, , a] of SEG) if (F[k]) { const o = Math.round(a * FS), d = grad(g1(F[k], 3)).map(v => v * FS), b = good.filter(p => p - o - h >= 0 && p - o + h <= d.length).map(p => d.slice(p - o - h, p - o + h)); if (b.length) V.push(b[0].map((_, i) => b.length > 2 ? median(b.map(x => x[i])) : b.reduce((s, x) => s + x[i], 0) / b.length)); } if (V.length < 8) return no('박동이 들어 있는 유도가 모자람', hr);
+    const V = []; for (const [k, , a] of SEG) if (F[k]) { const o = Math.round(a * FS), d = grad(g1(F[k], 3)).map(v => v * FS), b = good.filter(p => p - o - h >= 0 && p - o + h <= d.length).map(p => d.slice(p - o - h, p - o + h)); if (b.length) V.push(b[0].map((_, i) => b.length > 2 ? median(b.map(x => x[i])) : b.reduce((s, x) => s + x[i], 0) / b.length)); } if (V.length < Math.round(8 / 13 * total)) return no('박동이 들어 있는 유도가 모자람', hr);
     const v = V[0].map((_, i) => Math.sqrt(V.reduce((s, x) => s + x[i] * x[i], 0) / V.length)); let c = 0, cm = -1; for (let i = 0; i < 200; i++) if (Math.abs(i - h) < 45 && v[i] > cm) { cm = v[i]; c = i; } const n0 = pct64(v, 20);
     const edge = (st, fr) => { const th = n0 + fr * (v[c] - n0); let i = c, k = 0, last = c; while (i > 0 && i < 199) { i += st; if (v[i] < th) { if (++k >= 6) return last; } else { k = 0; last = i; } } return null; }, a = edge(-1, .055), b = edge(1, .05); if (a === null || b === null) return no('QRS의 끝을 찾지 못함', hr); const qrs = (b - a) * 2; if (qrs < 40 || qrs > 240) return no('QRS 폭이 40~240 ms 밖', hr);
     return { hr, qrs, why: '', beats: good, h, a, b };

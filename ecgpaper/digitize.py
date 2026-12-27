@@ -292,6 +292,10 @@ def digitize(img, detail=False):
     M = flatten(img, refine(img, find_grid(img))); M, ink = upright(M, ink_map(img, M))
     # 파형의 진하기는 사진마다 다르다: 줄 둘레에서 칸마다 가장 진한 값의 중앙값을 기준으로 삼는다
     peak = np.median([np.median(ink[int((r - 12 + PAD) * Q):int((r + 12 + PAD) * Q), int((P.X0 + PAD) * Q):int((P.X0 + 250 + PAD) * Q)].max(0)) for r in P.ROWS])
+    # 재지 않은 유도가 빈칸으로 있으면 격자의 진하기가 위의 중앙값에 섞인다. 늘 찍히는 리듬 유도의 .6배보다 옅은 토막은 빈칸으로 보고 뺀다
+    dark = {n: float(np.median(ink[int((P.ROWS[r] - 12 + PAD) * Q):int((P.ROWS[r] + 12 + PAD) * Q), int((P.X0 + a * P.SPEED + PAD) * Q):int((P.X0 + b * P.SPEED + PAD) * Q)].max(0))) for n, r, a, b, _ in P.segments()}
+    blank = {n for n in dark if dark[n] < .6 * dark['R']}
+    if blank: peak = np.median([v for n, v in dark.items() if n not in blank])
     if peak < .15: raise Fail('파형을 찾지 못함')
     # 격자선도 검은 만큼 문턱을 올린다. 붉은 격자에서는 .45가 그대로 쓰이고 진한 흑백 복사본에서만 올라간다
     ys, xs = np.meshgrid([(y + PAD) * Q for y in range(5, 180, 5) if min(abs(y - r) for r in P.ROWS) > 12], [int((x + PAD) * Q) for x in np.arange(22.5, 264, 5)], indexing='ij')
@@ -300,6 +304,7 @@ def digitize(img, detail=False):
     for name, r, a, b, _ in P.segments():
         x0, x1 = P.X0 + a * P.SPEED, P.X0 + b * P.SPEED
         c = to_curve(*track(ink, P.ROWS[r], x0, x1, th))
+        if name in blank: c = np.full(len(c), np.nan)
         gx, gy = x0 + (np.arange(len(c)) + .5) / Q, (c + .5) / Q - PAD
         t = x0 + np.arange(round((b - a) * P.FS)) / P.FS * P.SPEED
         ok = np.isfinite(gy); v = np.interp(t, gx, np.where(ok, gy, 0)); bad = np.interp(t, gx, ~ok) > 0
@@ -307,4 +312,6 @@ def digitize(img, detail=False):
         if detail:
             yi, xi = np.nan_to_num((gy + PAD) * Q - .5), (gx + PAD) * Q - .5
             p = cv2.remap(M.astype(np.float32), xi.astype(np.float32)[None], yi.astype(np.float32)[None], cv2.INTER_LINEAR)[0].reshape(-1, 2).astype(float); p[~ok] = np.nan; px[name] = p
-    return (out, dict(M=M, ink=ink, px=px)) if detail else out
+    # 검게 나온 복사본은 격자도 진해 위에서 걸리지 않는다. 선이 하나도 잡히지 않고 리듬 유도보다 옅은 토막도 빈칸으로 본다(파형 값은 바뀌지 않는다)
+    blank |= {n for n in out if not np.isfinite(out[n]).any() and dark[n] < .85 * dark['R']}
+    return (out, dict(M=M, ink=ink, px=px, blank=[s[0] for s in P.segments() if s[0] in blank])) if detail else out

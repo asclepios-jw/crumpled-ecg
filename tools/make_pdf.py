@@ -1,6 +1,7 @@
 """실제 종이로 해 볼 인쇄용 PDF. 양식은 paper.py와 같은 치수(A4 가로): python tools/make_pdf.py 출력.pdf 기록번호 ..."""
 import sys
 from pathlib import Path
+import numpy as np
 from reportlab.lib.units import mm
 from reportlab.pdfgen import canvas
 R = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(R))
@@ -25,11 +26,13 @@ def make(dst, ids):
             c.drawPath(q)
         for y in P.ROWS: poly([(4, y), (6.5, y), (6.5, y - 10), (11.5, y - 10), (11.5, y), (14, y)])
         c.setFont('Helvetica-Bold', 11)
-        for s in P.segments(): poly(P.trace(sig, s)); c.drawString(X(P.X0 + s[2] * P.SPEED + 1.5), Y(P.ROWS[s[1]] - 15), 'II' if s[0] == 'R' else s[0])
-        c.drawString(X(0), Y(-5), f'PTB-XL {i:05d}'); c.drawString(X(205), Y(-5), '25 mm/s   10 mm/mV')
-        c.setFont('Helvetica', 7); c.setLineWidth(.2 * mm); c.line(X(0), Y(183.5), X(100), Y(183.5)); c.drawString(X(102), Y(184.2), 'This line is 100 mm at 100% scale.  PTB-XL 1.0.3, CC BY 4.0.  Not for diagnosis.')
+        for s in P.segments():
+            if np.isfinite(P.trace(sig, s)).all(): poly(P.trace(sig, s))
+            c.drawString(X(P.X0 + s[2] * P.SPEED + 1.5), Y(P.ROWS[s[1]] - 15), 'II' if s[0] == 'R' else s[0])
+        c.drawString(X(0), Y(-5), f'PTB-XL {int(i):05d}' if str(i).isdigit() else i); c.drawString(X(205), Y(-5), '25 mm/s   10 mm/mV')
+        c.setFont('Helvetica', 7); c.setLineWidth(.2 * mm); c.line(X(0), Y(183.5), X(100), Y(183.5)); c.drawString(X(102), Y(184.2), 'This line is 100 mm at 100% scale.  ' + ('PTB-XL 1.0.3, CC BY 4.0.  ' if str(i).isdigit() else '') + 'Not for diagnosis.')
         c.showPage()
     c.save()
 
 
-if __name__ == '__main__': make(R / sys.argv[1], [int(a) for a in sys.argv[2:]])
+if __name__ == '__main__': make(R / sys.argv[1], sys.argv[2:])

@@ -14,9 +14,10 @@ def main(path, rec=None):
     if img.shape[1] > 3000: img = cv2.resize(img, None, fx=3000 / img.shape[1], fy=3000 / img.shape[1], interpolation=cv2.INTER_AREA)
     try: out, d = D.digitize(img, True)
     except D.Fail as e: raise SystemExit(f'되살리지 못했습니다: {e}. 격자 전체가 나오게, 바로 위에서 다시 찍어 보세요.')
-    res = dict(photo=path.name, recovered=M.measure(out))
+    o = {k: v for k, v in M.cut(data.load(rec)).items() if np.isfinite(v).all()} if rec else None; T = len(o) if rec else 13 - len(d['blank'])      # 재지 않은 유도는 뺀다
+    res = dict(photo=path.name, recovered=M.measure({k: out[k] for k in o or out}, total=T))
+    if rec: res |= dict(record=rec, original=M.measure(o, total=T), compare=compare(out, o))
     if rec:
-        o = M.cut(data.load(int(rec))); res |= dict(record=int(rec), original=M.measure(o), compare=compare(out, o))
         c = [v for v in res['compare']['r'].values() if v is not None]; res['median_r'] = float(np.median(c)) if c else None
     w = max(2, img.shape[1] // 900)
     for p in d['px'].values():
